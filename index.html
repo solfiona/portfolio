@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projekte – Fiona Soland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=21">
+</head>
+<body data-cursor="projects">   <!-- Wort im Maus-Anzeiger, wenn man über nichts fährt -->
+  <!-- Kopfzeile (auf allen Seiten gleich) -->
+  <header class="site-header">
+    <a href="index.html">projects</a>
+    <a href="#">about</a>        <!-- about-Seite folgt -->
+  </header>
+
+  <!-- Nummern-Navigation rechts (auf allen Seiten gleich) -->
+  <nav class="num-nav" aria-label="Projekte">
+    <a href="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Chum au mit!">01</a>
+    <a href="font-blocker.html" data-titel="Font: Blocker" aria-label="Font: Blocker">02</a>
+    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" aria-label="der LND Kassenzettel">03</a>
+    <a href="corporate-design.html" data-titel="Corporate Design" aria-label="Corporate Design">04</a>
+    <a href="moins-de-7.html" data-titel="Moins de 7`" aria-label="Moins de 7`">05</a>
+    <a href="nachklang.html" data-titel="Nachklang" aria-label="Nachklang">06</a>
+    <a href="schriftfamilie.html" data-titel="Schriftfamilie" aria-label="Schriftfamilie">07</a>
+    <a href="japanmesser.html" data-titel="das Japanmesser" aria-label="das Japanmesser">08</a>
+    <span class="is-empty">09</span>   <!-- Seite folgt -->
+    <span class="is-empty">10</span>   <!-- Seite folgt -->
+    <span class="is-empty">11</span>   <!-- Seite folgt -->
+    <span class="is-empty">12</span>   <!-- Seite folgt -->
+  </nav>
+
+  <!-- Würfel: Jeder Würfel dreht sich von selbst und lässt sich mit der
+       Maus ziehen. Ein Klick (ohne Ziehen) öffnet die Projektseite aus
+       data-projektseite. Gesteuert wird das in js/main.js. -->
+  <main class="wuerfel-buehne">
+    <ul class="wuerfel-raster">
+      <li class="wuerfel-szene">
+        <div class="wuerfel" role="link" tabindex="0" data-projektseite="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Projekt Chum au mit! öffnen">
+          <div class="wuerfel__drehung">
+            <!-- Jede Seite hat ihren eigenen Link (data-projektseite) und Titel (data-titel) -->
+            <div class="wuerfel__seite wuerfel__seite--vorn" data-projektseite="nachklang.html" data-titel="Nachklang"><video class="wuerfel__video" autoplay muted loop playsinline poster="img/wuerfel-motiv-5-poster.jpg" width="343" height="343" draggable="false" aria-hidden="true"><source src="videos/wuerfel-master.mp4" type="video/mp4"></video></div>
+            <div class="wuerfel__seite wuerfel__seite--rechts" data-projektseite="font-blocker.html" data-titel="Font: Blocker"><img class="wuerfel__bild" src="img/blocker-g3.jpg" alt="" width="343" height="343" draggable="false"></div>
+            <div class="wuerfel__seite wuerfel__seite--hinten" data-projektseite="japanmesser.html" data-titel="das Japanmesser"><img class="wuerfel__bild" src="img/messer-05.jpg" alt="" width="343" height="343" draggable="false"></div>
+            <div class="wuerfel__seite wuerfel__seite--links" data-projektseite="chum-au-mit.html" data-titel="Chum au mit!"><video class="wuerfel__video" autoplay muted loop playsinline poster="img/wuerfel-motiv-5-poster.jpg" width="343" height="343" draggable="false" aria-hidden="true"><source src="videos/wuerfel-motiv-5.mp4" type="video/mp4"></video></div>
+            <div class="wuerfel__seite wuerfel__seite--oben" data-projektseite="schriftfamilie.html" data-titel="Schriftfamilie"><img class="wuerfel__bild" src="img/schrift-02.jpg" alt="" width="343" height="343" draggable="false"></div>
+            <div class="wuerfel__seite wuerfel__seite--unten" data-projektseite="lnd-kassenzettel.html" data-titel="der LND Kassenzettel"><img class="wuerfel__bild" src="img/wuerfel-neu-motiv-4.jpg" alt="" width="343" height="343" draggable="false"></div>
+          </div>
+        </div>
+      </li>
+      <li class="wuerfel-szene">
+        <div class="wuerfel" role="link" tabindex="0" data-projektseite="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" aria-label="Projekt der LND Kassenzettel öffnen">
+          <div class="wuerfel__drehung">
+            <div class="wuerfel__seite wuerfel__seite--vorn" data-projektseite="nachklang.html" data-titel="Nachklang"><video class="wuerfel__video" autoplay muted loop playsinline poster="img/wuerfel-motiv-5-poster.jpg" width="343" height="343" draggable="false" aria-hidden="true"><source src="videos/wuerfel-master.mp4" type="video/mp4"></video></div>
+            <div class="wuerfel__seite wuerfel__seite--rechts"><img class="wuerfel__bild" src="img/wuerfel-neu-motiv-2.jpg" alt="" width="329" height="329" draggable="false"></div>
+            <div class="wuerfel__seite wuerfel__seite--hinten"><img class="wuerfel__bild" src="img/wuerfel-neu-motiv-3.jpg" alt="" width="329" height="329" draggable="false"></div>
+            <div class="wuerfel__seite wuerfel__seite--links" data-projektseite="lnd-kassenzettel.html" data-titel="der LND Kassenzettel"><img class="wuerfel__bild" src="img/wuerfel-neu-motiv-4.jpg" alt="" width="329" height="329" draggable="false"></div>
+            <div class="wuerfel__seite wuerfel__seite--oben wuerfel__seite--leer"><img class="wuerfel__bild" src="img/wuerfel-neu-motiv-5.png" alt="" width="574" height="590" draggable="false"></div>
+            <div class="wuerfel__seite wuerfel__seite--unten"><img class="wuerfel__bild" src="img/wuerfel-neu-motiv-6.jpg" alt="" width="329" height="329" draggable="false"></div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </main>
+
+  <script src="js/main.js?v=21"></script>
+</body>
+</html>
