@@ -6,31 +6,44 @@ Ordner in VS Code öffnen und `index.html` im Browser anschauen, am besten mit d
 ## Aufbau
 ```
 index.html              Hauptseite mit den Würfeln
-chum-au-mit.html        01
-font-blocker.html       02
-lnd-kassenzettel.html   03
-corporate-design.html   04
-moins-de-7.html         05
-nachklang.html          06
-schriftfamilie.html     07
+lnd-kassenzettel.html   01
+chum-au-mit.html        02
+nachklang.html          03
+moins-de-7.html         04
+font-blocker.html       05
+schriftfamilie.html     06
+corporate-design.html   07
 japanmesser.html        08
 css/style.css           alle Gestaltung
-js/main.js              Überblenden beim Seitenwechsel (400 ms, Ease out)
-img/                    alle Bilder
+js/main.js              Überblenden beim Seitenwechsel, Würfel, Maus, Videos
+img/<projekt>/          Bilder der Projektseiten (WebP, schon richtig zugeschnitten)
+videos/<projekt>/       Videos der Projektseiten (+ Vorschaubild *-poster.webp)
+img/, videos/           Bilder und Videos der Hauptseite (Würfel)
 fonts/                  hier Rigid Square und DIN ablegen (siehe unten)
 ```
 
+## Projektseiten
+Die Seiten folgen dem Figma-Layout: alle Bilder mittig untereinander, 120 px Abstand,
+Bilder nebeneinander in einer `<div class="stack__row">`. Unten folgt der weisse
+Bereich «Process».
+
+Ein Bild sieht so aus:
+`<figure class="tile" style="--w:913; --h:1283;"><img src="img/lnd-kassenzettel/02.webp" ...></figure>`
+- `--w` / `--h` = Breite und Höhe des Bildes in Figma (px)
+- Bild austauschen: neue Datei unter demselben Namen speichern (am besten schon im
+  richtigen Seitenverhältnis zugeschnitten), sonst wird es mittig zugeschnitten.
+
+Videos laden erst, wenn man in ihre Nähe scrollt (`data-src` statt `src`).
+
 ## Neue Projektseite hinzufügen (z. B. 09)
-1. Eine bestehende Seite kopieren, z. B. `japanmesser.html` → `projekt-09.html`.
-2. Darin ändern: `<title>`, `<h1 class="intro__title">`, den Text in `intro__lead`, die Angaben in `intro__meta`.
-3. Bilder in `img/` legen und die `<figure class="shot">`-Zeilen anpassen:
-   - `--w` = Breite des Bildes in Figma (px)
-   - `--x` = Abstand von links in Figma (px), bzw. vom Bild davor in derselben Zeile
-   - `--gap` bei `<div class="row">` = Abstand zum Bild darüber (px)
+1. Eine bestehende Seite kopieren, z. B. `japanmesser.html` → `illustration.html`.
+2. Darin ändern: `<title>`, `<h1 class="intro__title">`, die Texte in `intro__sub`,
+   `intro__lead` und `intro__meta`.
+3. Bilder in `img/<projekt>/` legen und die `<figure class="tile">`-Zeilen anpassen.
 4. In **allen** HTML-Dateien in der `num-nav` die Zeile
    `<span class="is-empty">09</span>` ersetzen durch
-   `<a href="projekt-09.html" title="Name">09</a>`.
-5. Auf der neuen Seite bei diesem Link `aria-current="page"` ergänzen (unterstreicht die Nummer).
+   `<a href="illustration.html" data-titel="Illustration" aria-label="Illustration">09</a>`.
+5. Auf der neuen Seite bei diesem Link `aria-current="page"` ergänzen (Nummer wird grün).
 
 ## Würfel auf der Hauptseite
 In `index.html` ist jeder Würfel ein `<div class="wuerfel" data-projektseite="...">` mit sechs Seiten (`wuerfel__seite--vorn`, `--rechts`, `--hinten`, `--links`, `--oben`, `--unten`). `data-projektseite` bestimmt, zu welcher Projektseite der Klick führt. Ziehen dreht den Würfel, ein kurzer Klick öffnet das Projekt. Die Steuerung steht in `js/main.js`, die Gestaltung in `css/style.css` (Abschnitt «HAUPTSEITE»). Würfelbilder liegen in `img/`, das Video in `videos/`.

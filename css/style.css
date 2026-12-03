@@ -351,79 +351,119 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
 
 /* ==========================================================
    PROJEKTSEITEN
+   Alle Zahlen in den style="..."-Angaben im HTML sind Figma-Pixel
+   (Frame-Breite 1728 px). calc(… * var(--u)) rechnet sie auf die
+   Fensterbreite um.
    ========================================================== */
-.project { max-width: 1728px; margin: 0 auto; }
+.project { max-width: 1728px; margin: 0 auto; overflow-x: clip; }
 
-/* Einleitung oben links */
+/* Einleitung oben links: Titel, Untertitel, Text, Angaben */
 .intro {
-  padding: calc(133 * var(--u)) calc(22 * var(--u)) 0;
-  max-width: calc(1060 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--intro-gap, 50) * var(--u));
+  max-width: calc(1068 * var(--u));
+  padding: calc(120 * var(--u)) calc(20 * var(--u)) 0;
 }
 .intro__title {
   margin: 0;
   font-weight: 400;
   font-size: max(calc(45 * var(--u)), 26px);
-  line-height: 1.2;
+  line-height: 1.25;
 }
+.intro__sub,
 .intro__lead {
-  margin: calc(40 * var(--u)) 0 0;
+  margin: 0;
   font-family: var(--font-square);
   font-size: max(calc(32 * var(--u)), 16px);
-  line-height: 1.2;
-  white-space: pre-line;        /* Zeilenumbrüche aus Figma übernehmen */
+  line-height: 1.22;
 }
+.intro__lead p { margin: 0; }
 .intro__meta {
   display: flex;
-  gap: calc(var(--meta-gap, 22) * var(--u));
-  margin: calc(58 * var(--u)) 0 0;
+  flex-wrap: wrap;
+  gap: calc(var(--meta-gap, 20) * var(--u));
+  margin: calc((var(--meta-before, var(--intro-gap, 50)) - var(--intro-gap, 50)) * var(--u)) 0 0;
   font-size: max(calc(22 * var(--u)), 12px);
-  line-height: 1;
+  line-height: 1.2;
 }
 .intro__meta--din { font-family: var(--font-din); }
 
-/* Bildstrecken: --pt / --pb = Abstand oben/unten in Figma-px */
-.gallery {
-  /* Bildraster verkleinert, damit die Bilder nicht unter die Nummern rechts
-     laufen. 0.9 = 90 % der Figma-Masse (breitestes Bild endet so bei ca.
-     1555 von 1728 px, die Nummern beginnen bei ca. 1680 px). */
-  --raster-faktor: 0.9;
-  --g: calc(var(--u) * var(--raster-faktor));
-  /* Das verkleinerte Raster steht mittig auf der Seite: links bis zum
-     Rand bleibt gleich viel Platz wie rechts bis zum Rand. */
-  padding: calc(var(--pt, 0) * var(--u)) 0 calc(var(--pb, 0) * var(--u))
-           calc(1728 * (1 - var(--raster-faktor)) / 2 * var(--u));
+/* Bilder-Spalte: alles mittig untereinander, 120 px Abstand (Figma: Auto Layout) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--gap, 120) * var(--u));
+  margin-top: calc(var(--mt, 120) * var(--u));
 }
-.gallery--light { background: var(--white); color: var(--black); }
-.gallery__label {
-  margin: 0 0 0 calc(44 * var(--u));
+/* Mehrere Bilder nebeneinander */
+.stack__row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: calc(var(--gap, 60) * var(--u));
+}
+
+/* Ein Bild oder Video. --w / --h = Grösse in Figma-px */
+.tile {
+  position: relative;
+  flex: none;
+  width: calc(var(--w) * var(--u));
+  aspect-ratio: var(--w) / var(--h);
+  margin: 0;
+  overflow: hidden;
+}
+.tile > img,
+.tile > video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+/* Bild, das in Figma nur einen Teil seines Rahmens füllt */
+.tile--place > img {
+  inset: auto;
+  left: var(--l);
+  top: var(--t);
+  width: var(--iw);
+  height: var(--ih);
+}
+/* Farbige Fläche (Chum au mit!: rote Felder) */
+.tile--box { background: var(--bg); }
+.tile__text {
+  position: absolute;
+  left: calc(var(--tx) * var(--u));
+  top: calc(var(--ty) * var(--u));
+  color: var(--white);
+  font-size: calc(72 * var(--u));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Weisser Bereich (Prozess) */
+.gallery--light {
+  margin-top: calc(var(--before, 120) * var(--u));
+  padding: calc(var(--pt, 0) * var(--u)) 0 calc(var(--pb, 120) * var(--u));
+  background: var(--white);
+  color: var(--black);
+}
+.process-title {
+  align-self: stretch;
+  margin: 0;
+  padding: calc(60 * var(--u)) 0 0 calc(35.5 * var(--u));
   font-weight: 400;
   font-size: max(calc(45 * var(--u)), 22px);
-  line-height: 1;
+  line-height: 1.25;
 }
-
-/* Eine Bildzeile. --gap = Abstand zum Element darüber (Figma-px) */
-.row {
-  display: flex;
-  align-items: flex-start;
-  margin-top: calc(var(--gap, 0) * var(--g));
-}
-/* Ein Bild. --x = Abstand nach links (zum Rand oder zum Bild davor),
-   --w = Breite in Figma-px. Alle Bilder öffnen sich nicht, sie sind
-   nur Anschauungsmaterial. */
-.shot {
-  flex: none;
-  margin: 0 0 0 calc(var(--x, 0) * var(--g));
-  width: calc(var(--w) * var(--g));
-}
-.shot img,
-.shot video { display: block; width: 100%; height: auto; }
-
-.site-footer { height: calc(90 * var(--u)); }
 
 /* Kleine Bildschirme: Text darf über die volle Breite laufen */
 @media (max-width: 700px) {
-  .intro { max-width: none; padding-right: 20px; padding-top: 80px; }
-  .intro__lead { margin-top: 24px; }
-  .intro__meta { margin-top: 24px; gap: 16px; }
+  .intro { max-width: none; padding-right: 20px; padding-top: 80px; gap: 20px; }
+  .intro__meta { margin-top: 0; gap: 16px; }
+  .stack { margin-top: 48px; }
   .num-nav { display: none; }
 }

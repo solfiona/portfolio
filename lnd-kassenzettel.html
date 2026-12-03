@@ -7,24 +7,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=30">
 </head>
-<body class="page-project" data-cursor="der LND Kassenzettel">   <!-- Wort im Maus-Anzeiger -->
-  <!-- Kopfzeile (auf allen Seiten gleich) -->
+<body class="page-project" data-cursor="der LND Kassenzettel">
+  <!-- Kopfzeile (auf allen Projektseiten gleich) -->
   <header class="site-header">
-    <a href="index.html">projects</a>
     <a href="#">about</a>        <!-- about-Seite folgt -->
+    <a href="index.html">projects</a>
   </header>
 
   <!-- Nummern-Navigation rechts (auf allen Seiten gleich) -->
   <nav class="num-nav" aria-label="Projekte">
-    <a href="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Chum au mit!">01</a>
-    <a href="font-blocker.html" data-titel="Font: Blocker" aria-label="Font: Blocker">02</a>
-    <a href="lnd-kassenzettel.html" aria-current="page" data-titel="der LND Kassenzettel" aria-label="der LND Kassenzettel">03</a>
-    <a href="corporate-design.html" data-titel="Corporate Design" aria-label="Corporate Design">04</a>
-    <a href="moins-de-7.html" data-titel="Moins de 7`" aria-label="Moins de 7`">05</a>
-    <a href="nachklang.html" data-titel="Nachklang" aria-label="Nachklang">06</a>
-    <a href="schriftfamilie.html" data-titel="Schriftfamilie" aria-label="Schriftfamilie">07</a>
+    <a href="lnd-kassenzettel.html" aria-current="page" data-titel="der LND Kassenzettel" aria-label="der LND Kassenzettel">01</a>
+    <a href="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Chum au mit!">02</a>
+    <a href="nachklang.html" data-titel="Nachklang" aria-label="Nachklang">03</a>
+    <a href="moins-de-7.html" data-titel="Moins de 7`" aria-label="Moins de 7`">04</a>
+    <a href="font-blocker.html" data-titel="Font: Blocker" aria-label="Font: Blocker">05</a>
+    <a href="schriftfamilie.html" data-titel="Schriftfamilie" aria-label="Schriftfamilie">06</a>
+    <a href="corporate-design.html" data-titel="Corporate Design" aria-label="Corporate Design">07</a>
     <a href="japanmesser.html" data-titel="das Japanmesser" aria-label="das Japanmesser">08</a>
     <span class="is-empty">09</span>   <!-- Seite folgt -->
     <span class="is-empty">10</span>   <!-- Seite folgt -->
@@ -34,48 +34,55 @@
 
   <main class="project">
     <!-- Einleitung -->
-    <section class="intro">
-      <p class="intro__lead">Lassen sich Erlebnisse kaufen oder verkaufen? Diese Publikation besteht aus einem einzigen Kassenzettel, der die Corner-Shop-Geschichten von 30 verschiedenen Studierenden, erzählt. Ich zeige elf intensive Tage in London als verkäufliche Ware. Der Lauftext stellt die einzelnen Erlebnisse als Produkte dar. Die Bildebene greift das Konzept einer Buchhaltungsseite auf: Anstelle des Zettels werden die Produkte auf dem Kassenzettel «eingeklebt».  Die quadratischen Kästchen wiedergeben einen Barcode. So entsteht eine spielerische Umsetzung des kaufmännischen Kassenzettels.</p>
-      <p class="intro__meta intro__meta--din" style="--meta-gap:22;"><span>Editorial</span><span>2026</span></p>
+    <section class="intro" style="--intro-gap:60;">
+      <h1 class="intro__title">der LND Kassenzettel</h1>
+      <p class="intro__sub">eine spielerische Umsetzung des kaufmännischen Kassenzettels</p>
+      <div class="intro__lead">
+        <p>Lassen sich Erlebnisse kaufen oder verkaufen? Diese Publikation besteht aus einem einzigen Kassenzettel, der die Corner-Shop-Geschichten von 30 verschiedenen Studierenden, erzählt. Ich zeige elf intensive Tage in London als verkäufliche Ware. Der Lauftext stellt die einzelnen Erlebnisse als Produkte dar. Die Bildebene greift das Konzept einer Buchhaltungsseite auf: Anstelle des Zettels werden die Produkte auf dem Kassenzettel «eingeklebt».  Die quadratischen Kästchen wiedergeben einen Barcode mit allen in London entstandenen Bildern.</p>
+      </div>
+      <p class="intro__meta intro__meta--din" style="--meta-gap:20;"><span>Editorial</span><span>2026</span></p>
     </section>
 
-    <!-- Bildstrecke -->
-    <section class="gallery gallery--dark" style="--pt:152; --pb:400;">
-      <div class="row" style="--gap:0;">
-        <figure class="shot" style="--x:507; --w:714;"><img src="img/lnd-01.jpg" width="714" height="1070" alt="der LND Kassenzettel" loading="lazy"></figure>
+    <!-- Bilder: alle Masse in Figma-Pixeln (--w = Breite, --h = Höhe) -->
+    <section class="stack" style="--mt:114;">
+      <figure class="tile" style="--w:714; --h:1070;"><img src="img/lnd-kassenzettel/01.webp" width="1274" height="1909" alt="der LND Kassenzettel – Bild 1" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:913; --h:1283;"><img src="img/lnd-kassenzettel/02.webp" width="1210" height="1700" alt="der LND Kassenzettel – Bild 2" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:932; --h:1310;"><img src="img/lnd-kassenzettel/03.webp" width="1144" height="1608" alt="der LND Kassenzettel – Bild 3" loading="lazy" decoding="async"></figure>
+      <div class="stack__row" style="--gap:60;">
+        <figure class="tile" style="--w:429; --h:604;"><img src="img/lnd-kassenzettel/04.webp" width="858" height="1208" alt="der LND Kassenzettel – Bild 4" loading="lazy" decoding="async"></figure>
+        <figure class="tile" style="--w:429; --h:604;"><img src="img/lnd-kassenzettel/05.webp" width="858" height="1208" alt="der LND Kassenzettel – Bild 5" loading="lazy" decoding="async"></figure>
+        <figure class="tile" style="--w:429; --h:604;"><img src="img/lnd-kassenzettel/06.webp" width="858" height="1208" alt="der LND Kassenzettel – Bild 6" loading="lazy" decoding="async"></figure>
       </div>
-      <div class="row" style="--gap:120;">
-        <figure class="shot" style="--x:407; --w:913;"><img src="img/lnd-02.jpg" width="913" height="1283" alt="der LND Kassenzettel" loading="lazy"></figure>
+      <div class="stack__row" style="--gap:60;">
+        <figure class="tile" style="--w:685; --h:965;"><img src="img/lnd-kassenzettel/07.webp" width="1124" height="1583" alt="der LND Kassenzettel – Bild 7" loading="lazy" decoding="async"></figure>
+        <figure class="tile" style="--w:679; --h:965;"><img src="img/lnd-kassenzettel/08.webp" width="1124" height="1597" alt="der LND Kassenzettel – Bild 8" loading="lazy" decoding="async"></figure>
       </div>
-      <div class="row" style="--gap:120;">
-        <figure class="shot" style="--x:52; --w:361;"><img src="img/lnd-03.jpg" width="361" height="509" alt="der LND Kassenzettel" loading="lazy"></figure>
-        <figure class="shot" style="--x:60; --w:359;"><img src="img/lnd-04.jpg" width="359" height="509" alt="der LND Kassenzettel" loading="lazy"></figure>
-        <figure class="shot" style="--x:60; --w:361;"><img src="img/lnd-05.jpg" width="361" height="509" alt="der LND Kassenzettel" loading="lazy"></figure>
-        <figure class="shot" style="--x:61; --w:361;"><img src="img/lnd-06.jpg" width="361" height="509" alt="der LND Kassenzettel" loading="lazy"></figure>
+      <div class="stack__row" style="--gap:60;">
+        <figure class="tile" style="--w:440; --h:617;"><img src="img/lnd-kassenzettel/09.webp" width="880" height="1234" alt="der LND Kassenzettel – Bild 9" loading="lazy" decoding="async"></figure>
+        <figure class="tile" style="--w:437; --h:617;"><img src="img/lnd-kassenzettel/10.webp" width="874" height="1234" alt="der LND Kassenzettel – Bild 10" loading="lazy" decoding="async"></figure>
+        <figure class="tile" style="--w:438; --h:617;"><img src="img/lnd-kassenzettel/11.webp" width="876" height="1234" alt="der LND Kassenzettel – Bild 11" loading="lazy" decoding="async"></figure>
       </div>
-      <div class="row" style="--gap:120;">
-        <figure class="shot" style="--x:48; --w:363;"><img src="img/lnd-07.jpg" width="363" height="512" alt="der LND Kassenzettel" loading="lazy"></figure>
-        <figure class="shot" style="--x:60; --w:363;"><img src="img/lnd-08.jpg" width="363" height="512" alt="der LND Kassenzettel" loading="lazy"></figure>
-        <figure class="shot" style="--x:60; --w:363;"><img src="img/lnd-09.jpg" width="363" height="512" alt="der LND Kassenzettel" loading="lazy"></figure>
-        <figure class="shot" style="--x:60; --w:363;"><img src="img/lnd-10.jpg" width="363" height="512" alt="der LND Kassenzettel" loading="lazy"></figure>
-      </div>
-      <div class="row" style="--gap:120;">
-      </div>
-      <div class="row" style="--gap:120;">
-        <figure class="shot" style="--x:456; --w:819;"><img src="img/lnd-12.jpg" width="819" height="1160" alt="der LND Kassenzettel" loading="lazy"></figure>
-      </div>
+      <figure class="tile" style="--w:927; --h:1305;"><img src="img/lnd-kassenzettel/12.webp" width="1141" height="1606" alt="der LND Kassenzettel – Bild 12" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1425; --h:943;"><img src="img/lnd-kassenzettel/13.webp" width="1959" height="1296" alt="der LND Kassenzettel – Bild 13" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1105; --h:898;"><img src="img/lnd-kassenzettel/14.webp" width="1221" height="992" alt="der LND Kassenzettel – Bild 14" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1425; --h:951;"><img src="img/lnd-kassenzettel/15.webp" width="1957" height="1306" alt="der LND Kassenzettel – Bild 15" loading="lazy" decoding="async"></figure>
     </section>
 
     <!-- Weisser Bereich (Prozess) -->
-    <section class="gallery gallery--light" style="--pt:300; --pb:0;">
-      <div class="row" style="--gap:0;">
-        <figure class="shot" style="--x:0; --w:1728;"><img src="img/lnd-process.jpg" width="1728" height="3608" alt="der LND Kassenzettel – Prozess" loading="lazy"></figure>
+    <section class="stack gallery--light" style="--before:120; --pt:0; --pb:768;">
+      <h2 class="process-title">Process</h2>
+      <figure class="tile" style="--w:1711; --h:1059;"><img src="img/lnd-kassenzettel/16.webp" width="1036" height="641" alt="der LND Kassenzettel – Bild 16" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:613; --h:867;"><img src="img/lnd-kassenzettel/17.webp" width="1226" height="1734" alt="der LND Kassenzettel – Bild 17" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:625; --h:617;"><img src="img/lnd-kassenzettel/18.webp" width="1250" height="1234" alt="der LND Kassenzettel – Bild 18" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:625; --h:442;"><img src="img/lnd-kassenzettel/19.webp" width="1250" height="884" alt="der LND Kassenzettel – Bild 19" loading="lazy" decoding="async"></figure>
+      <div class="stack__row" style="--gap:60;">
+        <figure class="tile" style="--w:670; --h:471;"><img src="img/lnd-kassenzettel/20.webp" width="1340" height="942" alt="der LND Kassenzettel – Bild 20" loading="lazy" decoding="async"></figure>
+        <figure class="tile" style="--w:692; --h:487;"><img src="img/lnd-kassenzettel/21.webp" width="1384" height="974" alt="der LND Kassenzettel – Bild 21" loading="lazy" decoding="async"></figure>
       </div>
+      <figure class="tile" style="--w:960; --h:675;"><img src="img/lnd-kassenzettel/22.webp" width="1920" height="1350" alt="der LND Kassenzettel – Bild 22" loading="lazy" decoding="async"></figure>
     </section>
   </main>
 
-  <footer class="site-footer"></footer>
-
-  <script src="js/main.js?v=21"></script>
+  <script src="js/main.js?v=30"></script>
 </body>
 </html>

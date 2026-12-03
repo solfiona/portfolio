@@ -225,3 +225,36 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
   }
   requestAnimationFrame(bild);
 })();
+
+
+/* ==========================================================
+   Videos auf den Projektseiten
+   Die Videos sind gross. Darum lädt ein Video erst, wenn es
+   fast im Bild ist (data-src -> src), und es spielt nur, solange
+   man es sieht. Bis dahin ist das Vorschaubild (poster) zu sehen.
+   ========================================================== */
+(function () {
+  var videos = document.querySelectorAll('video.lazy-video');
+  if (!videos.length) return;
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function laden(v) {
+    if (v.dataset.src && !v.src) { v.src = v.dataset.src; }
+  }
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(function (v) { laden(v); if (!ruhig) v.play().catch(function () {}); });
+    return;
+  }
+  var beobachter = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        laden(v);
+        if (!ruhig) v.play().catch(function () {});
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+  }, { rootMargin: '400px 0px' });
+  videos.forEach(function (v) { beobachter.observe(v); });
+})();

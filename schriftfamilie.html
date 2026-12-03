@@ -7,24 +7,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=30">
 </head>
-<body class="page-project" data-cursor="Schriftfamilie">   <!-- Wort im Maus-Anzeiger -->
-  <!-- Kopfzeile (auf allen Seiten gleich) -->
+<body class="page-project" data-cursor="Schriftfamilie">
+  <!-- Kopfzeile (auf allen Projektseiten gleich) -->
   <header class="site-header">
-    <a href="index.html">projects</a>
     <a href="#">about</a>        <!-- about-Seite folgt -->
+    <a href="index.html">projects</a>
   </header>
 
   <!-- Nummern-Navigation rechts (auf allen Seiten gleich) -->
   <nav class="num-nav" aria-label="Projekte">
-    <a href="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Chum au mit!">01</a>
-    <a href="font-blocker.html" data-titel="Font: Blocker" aria-label="Font: Blocker">02</a>
-    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" aria-label="der LND Kassenzettel">03</a>
-    <a href="corporate-design.html" data-titel="Corporate Design" aria-label="Corporate Design">04</a>
-    <a href="moins-de-7.html" data-titel="Moins de 7`" aria-label="Moins de 7`">05</a>
-    <a href="nachklang.html" data-titel="Nachklang" aria-label="Nachklang">06</a>
-    <a href="schriftfamilie.html" aria-current="page" data-titel="Schriftfamilie" aria-label="Schriftfamilie">07</a>
+    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" aria-label="der LND Kassenzettel">01</a>
+    <a href="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Chum au mit!">02</a>
+    <a href="nachklang.html" data-titel="Nachklang" aria-label="Nachklang">03</a>
+    <a href="moins-de-7.html" data-titel="Moins de 7`" aria-label="Moins de 7`">04</a>
+    <a href="font-blocker.html" data-titel="Font: Blocker" aria-label="Font: Blocker">05</a>
+    <a href="schriftfamilie.html" aria-current="page" data-titel="Schriftfamilie" aria-label="Schriftfamilie">06</a>
+    <a href="corporate-design.html" data-titel="Corporate Design" aria-label="Corporate Design">07</a>
     <a href="japanmesser.html" data-titel="das Japanmesser" aria-label="das Japanmesser">08</a>
     <span class="is-empty">09</span>   <!-- Seite folgt -->
     <span class="is-empty">10</span>   <!-- Seite folgt -->
@@ -34,28 +34,34 @@
 
   <main class="project">
     <!-- Einleitung -->
-    <section class="intro">
-      <p class="intro__lead">Was bedeutet Familie für Sie? Und was bedeutet sie in der Typografie?  Und wie kann ich das klar visuell darstellen?
-Nicht nur wir als Menschen, sondern auch Schriften haben Familien. Genau gleich, wie bei uns, sehen sich die einzelnen Familienmitglieder ähnlich, sind aber dennoch nie gleich. Auf dieser Doppelseite wird dieses Thema aufgegriffen und visuell dargestellt. Die Farben verleihen dem Ganzen eine ruhige, aber starke Spannung.t</p>
-      <p class="intro__meta intro__meta--din" style="--meta-gap:22;"><span>Editorial</span><span>2025</span></p>
+    <section class="intro" style="--intro-gap:50;">
+      <h1 class="intro__title">Schriftfamilie</h1>
+      <div class="intro__lead">
+        <p>Was bedeutet Familie für Sie? Und was bedeutet sie in der Typografie?  Und wie kann ich das klar visuell darstellen?</p>
+        <p>Nicht nur wir als Menschen, sondern auch Schriften haben Familien. Genau gleich, wie bei uns, sehen sich die einzelnen Familienmitglieder ähnlich, sind aber dennoch nie gleich. Auf dieser Doppelseite wird dieses Thema aufgegriffen und visuell dargestellt. Die Farben verleihen dem Ganzen eine ruhige, aber starke Spannung.</p>
+      </div>
+      <p class="intro__meta intro__meta--din" style="--meta-gap:20;"><span>Editorial</span><span>2025</span></p>
     </section>
 
-    <!-- Bildstrecke -->
-    <section class="gallery gallery--dark" style="--pt:148; --pb:400;">
-      <div class="row" style="--gap:0;">
-        <figure class="shot" style="--x:438; --w:1153;"><img src="img/schrift-01.jpg" width="1153" height="747" alt="Schriftfamilie" loading="lazy"></figure>
-      </div>
-      <div class="row" style="--gap:208;">
-        <figure class="shot" style="--x:438; --w:1153;"><img src="img/schrift-02.jpg" width="1153" height="747" alt="Schriftfamilie" loading="lazy"></figure>
-      </div>
+    <!-- Bilder: alle Masse in Figma-Pixeln (--w = Breite, --h = Höhe) -->
+    <section class="stack" style="--mt:40;">
+      <figure class="tile" style="--w:1339; --h:1124;"><img src="img/schriftfamilie/01.webp" width="1588" height="1333" alt="Schriftfamilie – Bild 1" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1466; --h:1003;"><img src="img/schriftfamilie/02.webp" width="1279" height="875" alt="Schriftfamilie – Bild 2" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1112; --h:721;"><img src="img/schriftfamilie/03.webp" width="1736" height="1126" alt="Schriftfamilie – Bild 3" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1118; --h:766;"><img src="img/schriftfamilie/04.webp" width="1551" height="1063" alt="Schriftfamilie – Bild 4" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1454; --h:1146;"><img src="img/schriftfamilie/05.webp" width="1022" height="806" alt="Schriftfamilie – Bild 5" loading="lazy" decoding="async"></figure>
     </section>
 
-    <!-- Weisser Bereich: noch leer, Platz für Prozessbilder -->
-    <section class="gallery gallery--light" style="--pt:300; --pb:0;"></section>
+    <!-- Weisser Bereich (Prozess) -->
+    <section class="stack gallery--light" style="--before:111; --pt:94; --pb:131;">
+      <figure class="tile" style="--w:1101; --h:732;"><img src="img/schriftfamilie/06.webp" width="2000" height="1330" alt="Schriftfamilie – Bild 6" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1108; --h:754;"><img src="img/schriftfamilie/07.webp" width="2000" height="1361" alt="Schriftfamilie – Bild 7" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:824; --h:560;"><img src="img/schriftfamilie/08.webp" width="1648" height="1120" alt="Schriftfamilie – Bild 8" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:540; --h:350;"><img src="img/schriftfamilie/09.webp" width="1080" height="700" alt="Schriftfamilie – Bild 9" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:547; --h:410;"><img src="img/schriftfamilie/10.webp" width="1094" height="820" alt="Schriftfamilie – Bild 10" loading="lazy" decoding="async"></figure>
+    </section>
   </main>
 
-  <footer class="site-footer"></footer>
-
-  <script src="js/main.js?v=21"></script>
+  <script src="js/main.js?v=30"></script>
 </body>
 </html>

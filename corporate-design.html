@@ -7,24 +7,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=30">
 </head>
-<body class="page-project" data-cursor="Corporate Design">   <!-- Wort im Maus-Anzeiger -->
-  <!-- Kopfzeile (auf allen Seiten gleich) -->
+<body class="page-project" data-cursor="Corporate Design">
+  <!-- Kopfzeile (auf allen Projektseiten gleich) -->
   <header class="site-header">
-    <a href="index.html">projects</a>
     <a href="#">about</a>        <!-- about-Seite folgt -->
+    <a href="index.html">projects</a>
   </header>
 
   <!-- Nummern-Navigation rechts (auf allen Seiten gleich) -->
   <nav class="num-nav" aria-label="Projekte">
-    <a href="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Chum au mit!">01</a>
-    <a href="font-blocker.html" data-titel="Font: Blocker" aria-label="Font: Blocker">02</a>
-    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" aria-label="der LND Kassenzettel">03</a>
-    <a href="corporate-design.html" aria-current="page" data-titel="Corporate Design" aria-label="Corporate Design">04</a>
-    <a href="moins-de-7.html" data-titel="Moins de 7`" aria-label="Moins de 7`">05</a>
-    <a href="nachklang.html" data-titel="Nachklang" aria-label="Nachklang">06</a>
-    <a href="schriftfamilie.html" data-titel="Schriftfamilie" aria-label="Schriftfamilie">07</a>
+    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" aria-label="der LND Kassenzettel">01</a>
+    <a href="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Chum au mit!">02</a>
+    <a href="nachklang.html" data-titel="Nachklang" aria-label="Nachklang">03</a>
+    <a href="moins-de-7.html" data-titel="Moins de 7`" aria-label="Moins de 7`">04</a>
+    <a href="font-blocker.html" data-titel="Font: Blocker" aria-label="Font: Blocker">05</a>
+    <a href="schriftfamilie.html" data-titel="Schriftfamilie" aria-label="Schriftfamilie">06</a>
+    <a href="corporate-design.html" aria-current="page" data-titel="Corporate Design" aria-label="Corporate Design">07</a>
     <a href="japanmesser.html" data-titel="das Japanmesser" aria-label="das Japanmesser">08</a>
     <span class="is-empty">09</span>   <!-- Seite folgt -->
     <span class="is-empty">10</span>   <!-- Seite folgt -->
@@ -34,40 +34,36 @@
 
   <main class="project">
     <!-- Einleitung -->
-    <section class="intro">
-      <p class="intro__lead">«Shiftaste» ist ein fiktives lokales Unternehmen, das nachhaltige Fruchtsäfte herstellt und gleichzeitig eine Gemeinschaft von Hobby-Gärtner:innen fördert. Das zeigt die feine ineinander verwachsenen Typografie: «Alles ist Bio und wurde mit Liebe hergestellt».  Dieses Corporate Design verkörpert die Werte, für die dieses lokale Unternehmen steht: Nachhaltigkeit, Gemeinschaft und fruchtige Säfte – aus Liebe zur Frucht.</p>
-      <p class="intro__meta intro__meta--din" style="--meta-gap:24;"><span>Branding</span><span>2026</span></p>
+    <section class="intro" style="--intro-gap:50;">
+      <h1 class="intro__title">Corporate Design</h1>
+      <div class="intro__lead">
+        <p>«Shiftaste» ist ein fiktives lokales Unternehmen, das nachhaltige Fruchtsäfte herstellt und gleichzeitig eine Gemeinschaft von Hobby-Gärtner:innen fördert. Das zeigt die feine ineinander verwachsenen Typografie: «Alles ist Bio und wurde mit Liebe hergestellt».</p>
+        <p>Dieses Corporate Design verkörpert die Werte, für die dieses lokale Unternehmen steht: Nachhaltigkeit, Gemeinschaft und fruchtige Säfte – aus Liebe zur Frucht.</p>
+      </div>
+      <p class="intro__meta intro__meta--din" style="--meta-gap:20;"><span>Branding</span><span>2026</span></p>
     </section>
 
-    <!-- Bildstrecke -->
-    <section class="gallery gallery--dark" style="--pt:148; --pb:400;">
-      <div class="row" style="--gap:0;">
-        <figure class="shot" style="--x:307; --w:1115;"><img src="img/cd-01.jpg" width="1115" height="752" alt="Corporate Design" loading="lazy"></figure>
-      </div>
-      <div class="row" style="--gap:120;">
-        <figure class="shot" style="--x:591; --w:547;"><img src="img/cd-02.jpg" width="547" height="370" alt="Corporate Design" loading="lazy"></figure>
-      </div>
-      <div class="row" style="--gap:120;">
-        <figure class="shot" style="--x:304; --w:1121;"><img src="img/cd-03.jpg" width="1121" height="858" alt="Corporate Design" loading="lazy"></figure>
-      </div>
-      <div class="row" style="--gap:120;">
-        <figure class="shot" style="--x:591; --w:547;"><img src="img/cd-04.jpg" width="547" height="365" alt="Corporate Design" loading="lazy"></figure>
+    <!-- Bilder: alle Masse in Figma-Pixeln (--w = Breite, --h = Höhe) -->
+    <section class="stack" style="--mt:49;">
+      <figure class="tile" style="--w:1195; --h:945;"><img src="img/corporate-design/01.webp" width="1435" height="1135" alt="Corporate Design – Bild 1" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1199; --h:809;"><img src="img/corporate-design/02.webp" width="1834" height="1237" alt="Corporate Design – Bild 2" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:521; --h:771;"><img src="img/corporate-design/03.webp" width="898" height="1329" alt="Corporate Design – Bild 3" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1422; --h:1013;"><img src="img/corporate-design/04.webp" width="1988" height="1416" alt="Corporate Design – Bild 4" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:521; --h:771;"><img src="img/corporate-design/05.webp" width="970" height="1435" alt="Corporate Design – Bild 5" loading="lazy" decoding="async"></figure>
+      <div class="stack__row" style="--gap:120;">
+        <figure class="tile" style="--w:540; --h:654;"><img src="img/corporate-design/06.webp" width="1080" height="1308" alt="Corporate Design – Bild 6" loading="lazy" decoding="async"></figure>
+        <figure class="tile" style="--w:438; --h:649;"><img src="img/corporate-design/07.webp" width="876" height="1298" alt="Corporate Design – Bild 7" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
     <!-- Weisser Bereich (Prozess) -->
-    <section class="gallery gallery--light" style="--pt:75; --pb:300;">
-      <div class="row" style="--gap:0;">
-        <figure class="shot" style="--x:577; --w:574;"><img src="img/cd-process-01.jpg" width="574" height="675" alt="Corporate Design – Prozess" loading="lazy"></figure>
-      </div>
-      <div class="row" style="--gap:0;">
-        <figure class="shot" style="--x:216; --w:1296;"><img src="img/cd-process-02.jpg" width="1296" height="876" alt="Corporate Design – Prozess" loading="lazy"></figure>
-      </div>
+    <section class="stack gallery--light" style="--before:177; --pt:122; --pb:120;">
+      <h2 class="process-title">Process</h2>
+      <figure class="tile" style="--w:1120; --h:797;"><img src="img/corporate-design/08.webp" width="1985" height="1413" alt="Corporate Design – Bild 8" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:1422; --h:1458;"><img src="img/corporate-design/09.webp" width="1919" height="1968" alt="Corporate Design – Bild 9" loading="lazy" decoding="async"></figure>
     </section>
   </main>
 
-  <footer class="site-footer"></footer>
-
-  <script src="js/main.js?v=21"></script>
+  <script src="js/main.js?v=30"></script>
 </body>
 </html>
