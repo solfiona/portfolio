@@ -25,19 +25,21 @@
 
 :root {
   --u: calc(100vw / 1728);      /* ohne Obergrenze: füllt auch grosse Bildschirme */
+  --rand: calc(30 * var(--u));  /* Abstand von Kopfzeile, Text und Nummern zum Fensterrand */
   --black: #000;
   --white: #fff;
   --accent: #40ff00;            /* Hervorhebung: aktuelle Seite in der Nummern-Navigation */
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-square: "Rigid Square", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-square: "rigid-square", "Rigid Square", "Plus Jakarta Sans", system-ui, sans-serif;   /* "rigid-square" = Adobe Fonts */
   --font-din: "DIN", "DIN Alternate", "D-DIN", "Plus Jakarta Sans", sans-serif;
   --fade: 400ms;                /* Figma: Auflösen, 400 ms, Ease out */
 
   /* Würfel auf der Startseite.
      Der Würfel ist 25 % der Fensterbreite gross, aber nie höher als
      46 % der Fensterhöhe. So passt er auch in breite, niedrige Fenster. */
-  --wuerfel-groesse: min(25vw, 46vh);
-  --wuerfel-halbe-groesse: min(12.5vw, 23vh);   /* Abstand jeder Seite zur Würfelmitte */
+  /* Der dritte Wert bremst in grossen Fenstern (Vollbild): dort etwas kleiner */
+  --wuerfel-groesse: min(25vw, 46vh, 182px + 12vw);
+  --wuerfel-halbe-groesse: min(12.5vw, 23vh, 91px + 6vw);   /* Abstand jeder Seite zur Würfelmitte */
   --wuerfel-leer: #171717;                      /* Grund hinter dem freigestellten PNG */
   /* 6-Spalten-Raster aus Figma, in dem die Würfel stehen */
   --raster-spaltenbreite: calc(241.33 * var(--u));   /* Rand links und rechts: 20 */
@@ -79,7 +81,7 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
   grid-template-columns: 1fr auto 1fr;
   align-items: baseline;
   column-gap: calc(20 * var(--u));
-  padding: calc(20 * var(--u));
+  padding: calc(15 * var(--u)) var(--rand);   /* oben und unten gleich: Wörter in der Mitte des Balkens */
   background: var(--black);
   font-size: max(calc(22 * var(--u)), 13px);
   line-height: 1.25;
@@ -131,7 +133,7 @@ html[lang="en"] body [lang="de"] { display: none; }
   --text-oben: calc(170 * var(--u) - 1px);   /* 1px höher als die Textzeile */
   top: calc(var(--text-oben) + 1.25 * max(45 * var(--u), 26px)
             + .953 * max(32 * var(--u), 16px) - .841 * max(22 * var(--u), 12px));
-  right: calc(20 * var(--u));
+  right: var(--rand);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -248,7 +250,21 @@ html[lang="en"] body [lang="de"] { display: none; }
   aspect-ratio: 1;
   transform-style: preserve-3d;
   pointer-events: auto;
-  animation: wuerfel-drehen 8s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+  /* Tempo: eine ganze Runde mit allen sechs Bildern (kleiner = schneller) */
+  --runde: 10.2s;
+  --richtung: 1;
+  animation:
+    wuerfel-drehen var(--runde) cubic-bezier(0.36, 0, 0.64, 1) infinite,
+    wuerfel-kippen var(--runde) ease-in-out infinite;
+}
+/* Der zweite Würfel dreht in die Gegenrichtung und ist einen halben Takt später dran.
+   So steht immer nur ein Bild frontal, während der andere Würfel dreht. */
+.wuerfel-szene:last-child .wuerfel {
+  --richtung: -1;
+  animation:
+    wuerfel-start calc(var(--runde) / 12) cubic-bezier(0.3, 0.2, 0.6, 1) both,
+    wuerfel-drehen var(--runde) cubic-bezier(0.36, 0, 0.64, 1) calc(var(--runde) / 12) infinite,
+    wuerfel-kippen var(--runde) ease-in-out calc(var(--runde) / 12) infinite;
 }
 
 .wuerfel:focus-visible {
@@ -258,18 +274,16 @@ html[lang="en"] body [lang="de"] { display: none; }
 
 /* Während man zieht, hält die automatische Drehung an.
    Nach dem Loslassen bleibt der Würfel eine halbe Sekunde so stehen (wuerfel--angehalten). */
-.wuerfel--ziehen,
-.wuerfel--angehalten {
+/* Es halten beide an, damit sie danach im gleichen Takt weiterdrehen. */
+.wuerfel-raster:has(.wuerfel--ziehen, .wuerfel--angehalten) .wuerfel {
   animation-play-state: paused;
 }
 
-/* Innere Ebene für die Drehung mit der Maus.
-   Die Werte --wuerfel-manuell-x/-y setzt js/main.js. */
+/* Innere Ebene für die Drehung mit der Maus (transform setzt js/main.js). */
 .wuerfel__drehung {
   position: relative;
   width: 100%;
   height: 100%;
-  transform: rotateX(var(--wuerfel-manuell-x, 0deg)) rotateY(var(--wuerfel-manuell-y, 0deg));
   transform-style: preserve-3d;
   cursor: pointer;
   touch-action: none;           /* auf dem Handy: Ziehen dreht den Würfel statt zu scrollen */
@@ -407,9 +421,9 @@ html[lang="en"] body [lang="de"] { display: none; }
 .cursor-punkt.is-sichtbar,
 .cursor-titel.is-sichtbar { opacity: 1; }
 
-/* Kippt der Würfel zu stark, richtet er sich sanft wieder auf */
+/* Nach dem Ziehen: dreht sich weich zurück, bis die Bilder wieder gerade stehen */
 .wuerfel--ausrichten .wuerfel__drehung {
-  transition: transform 0.35s ease-out;
+  transition: transform 1s ease-in-out;
 }
 
 /* Jede Seite liegt zuerst in der Mitte und wird dann gedreht und
@@ -441,21 +455,30 @@ html[lang="en"] body [lang="de"] { display: none; }
 }
 
 /* Automatische Drehung: zeigt nacheinander alle sechs Seiten.
-   Die Prozentwerte sind Zeitpunkte innerhalb der 8 Sekunden. */
+   Die Prozentwerte sind Zeitpunkte innerhalb einer Runde (--runde).
+   --richtung (1 oder -1) bestimmt die Drehrichtung. */
 @keyframes wuerfel-drehen {
-  0%, 4%   { transform: rotateX(0deg) rotateY(0deg); }
-  11%      { transform: rotateX(-12deg) rotateY(-82deg); }
-  18%, 22% { transform: rotateX(0deg) rotateY(-90deg); }
-  28%      { transform: rotateX(8deg) rotateY(-135deg); }
-  34%, 38% { transform: rotateX(0deg) rotateY(-180deg); }
-  44%      { transform: rotateX(-10deg) rotateY(-225deg); }
-  51%, 55% { transform: rotateX(0deg) rotateY(-270deg); }
-  62%      { transform: rotateX(-26deg) rotateY(-315deg); }
-  68%, 72% { transform: rotateX(-90deg) rotateY(-360deg); }
-  79%      { transform: rotateX(-28deg) rotateY(-400deg); }
-  86%, 90% { transform: rotateX(90deg) rotateY(-360deg); }
-  96%      { transform: rotateX(26deg) rotateY(-360deg); }
-  100%     { transform: rotateX(0deg) rotateY(-360deg); }
+  0%, 6.94%       { transform: rotateX(0deg) rotateY(0deg); }
+  16.67%, 23.61%  { transform: rotateX(0deg) rotateY(calc(var(--richtung) * -90deg)); }
+  33.33%, 40.28%  { transform: rotateX(0deg) rotateY(calc(var(--richtung) * -180deg)); }
+  50%, 56.94%     { transform: rotateX(0deg) rotateY(calc(var(--richtung) * -270deg)); }
+  66.67%, 73.61%  { transform: rotateX(calc(var(--richtung) * -90deg)) rotateY(calc(var(--richtung) * -360deg)); }
+  83.33%, 90.28%  { transform: rotateX(calc(var(--richtung) * 90deg)) rotateY(calc(var(--richtung) * -360deg)); }
+  100%            { transform: rotateX(0deg) rotateY(calc(var(--richtung) * -360deg)); }
+}
+/* Kippt den Würfel beim Drehen leicht, frontal steht er wieder gerade */
+@keyframes wuerfel-kippen {
+  0%, 6.94%, 16.67%, 23.61%, 33.33%, 40.28%, 50%, 73.61%, 83.33%, 90.28%, 100% { rotate: 1 0 0 0deg; }
+  11.81%  { rotate: 1 0 0 calc(var(--richtung) * -14deg); }
+  28.47%  { rotate: 1 0 0 calc(var(--richtung) * 8deg); }
+  45.14%  { rotate: 1 0 0 calc(var(--richtung) * -12deg); }
+  78.47%  { rotate: 0 1 0 calc(var(--richtung) * -20deg); }
+  95.14%  { rotate: 0 1 0 calc(var(--richtung) * 24deg); }
+}
+/* Zweiter Würfel beim Öffnen der Seite: dreht sein erstes Bild nach vorn */
+@keyframes wuerfel-start {
+  from { transform: rotateX(-14deg) rotateY(-42deg); }
+  to   { transform: rotateX(0deg) rotateY(0deg); }
 }
 
 /* Wer im System «Bewegung reduzieren» eingestellt hat, sieht stehende Würfel */
@@ -476,8 +499,8 @@ html[lang="en"] body [lang="de"] { display: none; }
   display: flex;
   flex-direction: column;
   gap: calc(var(--intro-gap, 50) * var(--u));
-  max-width: calc(1068 * var(--u));
-  padding: calc(120 * var(--u)) calc(20 * var(--u)) 0;
+  max-width: calc(1028 * var(--u) + 2 * var(--rand));
+  padding: calc(120 * var(--u)) var(--rand) 0;
 }
 .intro__title {
   margin: 0;
@@ -571,7 +594,7 @@ html[lang="en"] body [lang="de"] { display: none; }
 .process-title {
   align-self: stretch;
   margin: 0;
-  padding: calc(60 * var(--u)) 0 0 calc(35.5 * var(--u));
+  padding: calc(0 * var(--u)) 0 0 var(--rand);
   font-weight: 400;
   font-size: max(calc(45 * var(--u)), 22px);
   line-height: 1.25;
@@ -581,7 +604,7 @@ html[lang="en"] body [lang="de"] { display: none; }
    HANDY (bis 700 px Breite)
    ========================================================== */
 @media (max-width: 700px) {
-  :root { --rand: 12px; }
+  :root { --rand: 20px; }
 
   /* Kopfzeile und Nummern: bleiben, nur etwas kompakter */
   .site-header { padding: 14px var(--rand); }
@@ -610,7 +633,7 @@ html[lang="en"] body [lang="de"] { display: none; }
   .tipp-hinweis { bottom: 29px; }
 
   /* Projektseiten: Text lässt rechts Platz für die Nummern */
-  .intro { max-width: none; padding: 62px 48px 0 var(--rand); gap: 20px; }
+  .intro { max-width: none; padding: 62px 56px 0 var(--rand); gap: 20px; }
   .intro__meta { margin-top: 0; gap: 4px 16px; }
   .stack { margin-top: 48px; }
   .process-title { padding-left: var(--rand); }

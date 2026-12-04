@@ -80,15 +80,38 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
   var drehung = wuerfel.querySelector('.wuerfel__drehung');
   var projektseite = wuerfel.dataset.projektseite;   // aus data-projektseite im HTML
   var ziehung = null;   // Angaben zur laufenden Bewegung, sonst null
-  var drehungX = 0;     // manuelle Drehung in Grad
-  var drehungY = 0;
+  var GRAD_PRO_PX = 0.45;          // wie weit sich der Würfel pro Pixel Mausweg dreht
   var weiterTimer = null;          // startet die automatische Drehung wieder
   var PAUSE_NACH_DREHEN_MS = 500;  // so lange bleibt der Würfel nach dem Loslassen stehen
 
   if (!drehung) return;
 
+  // Automatische Drehung des Würfels in diesem Moment
+  function automatisch() {
+    var stil = getComputedStyle(wuerfel);
+    var m = new DOMMatrix();
+    var teile = stil.rotate.split(' ');            // "none", "x 5deg" oder "1 0 0 5deg"
+    if (stil.rotate !== 'none') {
+      var achse = teile.length === 4 ? teile.slice(0, 3).map(Number)
+        : { x: [1, 0, 0], y: [0, 1, 0] }[teile[0]] || [0, 0, 1];
+      m.rotateAxisAngleSelf(achse[0], achse[1], achse[2], parseFloat(teile[teile.length - 1]));
+    }
+    return m.multiply(new DOMMatrix(stil.transform));
+  }
+
+  // Dreht den Würfel in die Richtung, in die die Maus zieht, egal welche Seite gerade vorne ist
+  function ziehen(dx, dy) {
+    var auto = automatisch();
+    var zug = new DOMMatrix().rotateAxisAngle(-dy, dx, 0, Math.hypot(dx, dy) * GRAD_PRO_PX);
+    drehung.style.transform = auto.inverse().multiply(zug).multiply(auto)
+      .multiply(new DOMMatrix(getComputedStyle(drehung).transform)).toString();
+  }
+
   wuerfel.addEventListener('pointerdown', function (e) {
-    if (e.button !== 0 || wuerfel.classList.contains('wuerfel--ausrichten')) return;
+    if (e.button !== 0) return;
+    // Dreht er sich gerade noch zurück: genau so festhalten
+    drehung.style.transform = getComputedStyle(drehung).transform;
+    wuerfel.classList.remove('wuerfel--ausrichten');
 
     ziehung = {
       id: e.pointerId,
@@ -119,14 +142,9 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
       ziehung.hatGezogen = true;
     }
 
-    // 1 px Mausweg = 1 Grad Drehung
-    drehungY += e.clientX - ziehung.letzteX;
-    drehungX -= e.clientY - ziehung.letzteY;
+    ziehen(e.clientX - ziehung.letzteX, e.clientY - ziehung.letzteY);
     ziehung.letzteX = e.clientX;
     ziehung.letzteY = e.clientY;
-
-    drehung.style.setProperty('--wuerfel-manuell-x', drehungX + 'deg');
-    drehung.style.setProperty('--wuerfel-manuell-y', drehungY + 'deg');
   });
 
   function ziehungBeenden(e) {
@@ -151,6 +169,9 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
       clearTimeout(weiterTimer);
       weiterTimer = setTimeout(function () {
         wuerfel.classList.remove('wuerfel--angehalten');
+        // dreht sich weich zurück, damit die Bilder wieder gerade stehen
+        wuerfel.classList.add('wuerfel--ausrichten');
+        drehung.style.transform = 'matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1)';
       }, PAUSE_NACH_DREHEN_MS);
     }
   }
@@ -237,8 +258,9 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
 /* ==========================================================
    Maus-Anzeiger
    - Normalerweise: ein kleiner drehender 3D-Würfel, der der Maus leicht
-     verzögert folgt. Beim Bewegen zieht er drei gleiche Würfel hinter
-     sich her, jeder kleiner als der davor. Steht die Maus, sind sie weg.
+     verzögert folgt. Beim Bewegen fliegen ihm gleiche, immer kleinere
+     Würfel nach, in einer Reihe, aber nur wenn sie schnell ist.
+     Steht die Maus, fliegen sie in den Maus-Würfel zurück.
    - Über den Nummern: eine Pille mit dem Projekttitel (data-titel).
      Die Pille liegt links von der Maus, damit sie am rechten Rand
      nicht abgeschnitten wird.
@@ -248,12 +270,21 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
 
   // Wie stark der Würfel hinterherhinkt: 1 = sofort, kleiner = träger
   var FOLGEN_PUNKT = 0.35;
-  // Die drei Würfel dahinter: Grösse (1 = wie der Maus-Würfel) und Abstand zum Würfel davor in px
+  // Die Würfel dahinter:
+  // groesse: 1 = wie der Maus-Würfel / abstand: zum Würfel davor in px
+  // deckkraft: 1 = ganz deckend, kleiner = durchsichtiger
+  // ab, voll: Tempo der Maus (px pro Bild), ab dem er losfliegt / ganz draussen ist
   var ECHOS = [
-    { groesse: .75, abstand: 16 },
-    { groesse: .55, abstand: 12 },
-    { groesse: .4,  abstand: 9 }
+    { groesse: .83, deckkraft: .8, abstand: 16, ab: 12, voll: 17 },
+    { groesse: .64, deckkraft: .6, abstand: 13, ab: 14, voll: 20 },
+    { groesse: .49, deckkraft: .4, abstand: 10, ab: 17, voll: 24 },
+    // nur bei vollem Tempo:
+    { groesse: .41, deckkraft: .33, abstand: 9, ab: 32, voll: 44 },
+    { groesse: .34, deckkraft: .27, abstand: 8, ab: 37, voll: 50 },
+    { groesse: .28, deckkraft: .21, abstand: 7, ab: 42, voll: 56 }
   ];
+  // Bei vollem Tempo zieht sich der Schweif auseinander (Abstände bis 2,8-mal so gross)
+  var DEHNUNG = { ab: 30, voll: 65, mal: 2.8 };
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     FOLGEN_PUNKT = 1;
     ECHOS = [];
@@ -278,11 +309,14 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
   // Der kleinste Würfel kommt zuerst ins HTML: So liegt er ganz hinten
   var echos = ECHOS.slice().reverse().map(function (echo) {
     var el = miniWuerfel();
-    el.style.transition = 'none';   // nie halb durchsichtig: entweder ganz da oder weg
-    return { el: el, groesse: echo.groesse, abstand: echo.abstand, x: -100, y: -100 };
+    el.style.transition = 'none';   // kein Ein- und Ausblenden: er fliegt heraus und wieder hinein
+    return { el: el, art: echo, x: -100, y: -100 };
   }).reverse();
   var zuletztBewegt = 0;
-  var schnur = 0;                   // 1 = Schweif ganz ausgezogen, 0 = hinter dem Maus-Würfel
+  var spur = [];                    // Weg des Maus-Würfels, neuester Punkt zuerst
+  var letztesBild = 0;
+  var tempo = 0;                    // geglättetes Tempo der Maus
+  var kette = 0;                    // 1 = Maus bewegt sich, 0 = alle Würfel sind zurück
   var punkt = miniWuerfel();
   var pille = element('cursor-titel');
 
@@ -293,12 +327,13 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
 
   document.addEventListener('pointermove', function (e) {
     if (e.pointerType !== 'mouse') return;
+    zuletztBewegt = performance.now();
     maus.x = e.clientX;
     maus.y = e.clientY;
     if (!imFenster) {             // erster Kontakt: nicht von der Ecke her einfliegen
       p.x = maus.x;
       p.y = maus.y;
-      echos.forEach(function (echo) { echo.x = maus.x; echo.y = maus.y; });
+      spur = [];
       imFenster = true;
     }
 
@@ -350,27 +385,57 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
     ], { duration: 1300, easing: 'cubic-bezier(.2, .7, .3, 1)' }).onfinish = function () { licht.remove(); };
   }
 
+  // Bewegt die Würfel hinter der Maus. wegX/wegY: Weg des Maus-Würfels seit dem letzten Bild
+  function schweif(wegX, wegY) {
+    var jetzt = performance.now();
+    var f = Math.min(2, Math.max(.2, (jetzt - letztesBild) / 16.7));   // gleich schnell auf jedem Bildschirm
+    letztesBild = jetzt;
+    function naehern(wert, ziel, rate) { return wert + (ziel - wert) * (1 - Math.pow(1 - rate, f)); }
+
+    var schnell = Math.hypot(wegX, wegY) / f;
+    tempo = naehern(tempo, schnell, schnell > tempo ? .2 : .1);
+    kette = naehern(kette, jetzt - zuletztBewegt < 50 ? 1 : 0, .24);
+
+    function anteil(ab, voll) {     // 0 bis 1, weich: wie weit das Tempo zwischen ab und voll liegt
+      var t = Math.min(1, Math.max(0, (tempo - ab) / (voll - ab)));
+      return t * t * (3 - 2 * t);
+    }
+    var gedehnt = 1 + (DEHNUNG.mal - 1) * anteil(DEHNUNG.ab, DEHNUNG.voll);
+
+    // Weg merken. Die Würfel fahren genau darauf, darum bleiben sie immer in einer Reihe
+    if (!spur.length || Math.hypot(wegX, wegY) > .01) spur.unshift({ x: p.x, y: p.y });
+    if (spur.length > 400) spur.pop();
+
+    var i = 0;                      // Stelle auf dem Weg
+    var bis = 0;                    // Weglänge bis zu dieser Stelle
+    var ziel = 0;                   // Weglänge bis zum nächsten Würfel
+    echos.forEach(function (echo) {
+      var art = echo.art;
+      var laenge = art.abstand * gedehnt * anteil(art.ab, art.voll) * kette;   // 0 = steckt im Würfel davor
+      ziel += laenge;
+      var stueck = 0;
+      while (i < spur.length - 1) {
+        stueck = Math.hypot(spur[i + 1].x - spur[i].x, spur[i + 1].y - spur[i].y);
+        if (bis + stueck >= ziel) break;
+        bis += stueck;
+        i++;
+      }
+      var von = spur[i], nach = spur[i + 1] || von;
+      var t = stueck && nach !== von ? (ziel - bis) / stueck : 0;
+      echo.x = von.x + (nach.x - von.x) * t;
+      echo.y = von.y + (nach.y - von.y) * t;
+      echo.el.style.transform = 'translate(' + echo.x + 'px, ' + echo.y + 'px) translate(-50%, -50%) scale(' + art.groesse + ')';
+      // Erst unsichtbar, wenn er ganz im Würfel davor verschwunden ist
+      echo.el.style.opacity = laenge > 1 && imFenster && !aufNummer ? art.deckkraft : 0;
+    });
+  }
+
   function bild() {
+    var altX = p.x, altY = p.y;
     p.x += (maus.x - p.x) * FOLGEN_PUNKT;
     p.y += (maus.y - p.y) * FOLGEN_PUNKT;
     punkt.style.transform = 'translate(' + p.x + 'px, ' + p.y + 'px) translate(-50%, -50%)';
-    // Schweif: Jeder Würfel wird wie an einer Schnur vom Würfel davor gezogen
-    var jetzt = performance.now();
-    if (Math.hypot(maus.x - p.x, maus.y - p.y) > 1) zuletztBewegt = jetzt;
-    // Steht die Maus, rutschen die Würfel hinter den Maus-Würfel und sind weg
-    schnur += ((jetzt - zuletztBewegt < 60 ? 1 : 0) - schnur) * .3;
-    var davor = p;
-    echos.forEach(function (echo) {
-      var dx = echo.x - davor.x, dy = echo.y - davor.y, weit = Math.hypot(dx, dy);
-      var abstand = echo.abstand * schnur;
-      if (weit > abstand) {
-        echo.x = davor.x + dx / weit * abstand;
-        echo.y = davor.y + dy / weit * abstand;
-      }
-      echo.el.style.transform = 'translate(' + echo.x + 'px, ' + echo.y + 'px) translate(-50%, -50%) scale(' + echo.groesse + ')';
-      echo.el.classList.toggle('is-sichtbar', schnur > .1 && imFenster && !aufNummer);
-      davor = echo;
-    });
+    schweif(p.x - altX, p.y - altY);
     if (strahl) lichtstrahl();
     requestAnimationFrame(bild);
   }
