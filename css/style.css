@@ -170,20 +170,16 @@ html[lang="en"] body [lang="de"] { display: none; }
   background: var(--black);
 }
 
-/* Hinweis zwischen den Würfeln: gleiche Schrift und Grösse wie projects / about.
+/* Hinweis unter den Würfeln: gleiche Schrift und Grösse wie projects / about.
    Liegt hinter den Würfeln. Die Buchstaben erscheinen nacheinander (Schreibmaschine). */
 .tipp-hinweis {
   position: fixed;
-  /* auf der Zeile der Nummer 01 (gleiche Rechnung wie bei .num-nav) */
-  --zeile: calc(max(22 * var(--u), 12px) + 27.3 * var(--u));   /* Zeilenabstand wie bei den Nummern */
-  top: calc(170 * var(--u) - 1px + 1.25 * max(45 * var(--u), 26px)
-            + .953 * max(32 * var(--u), 16px) - .841 * max(22 * var(--u), 12px)
-            + max(9.75 * var(--u), 5.3px) - var(--zeile) / 2);
+  bottom: calc(20 * var(--u));   /* immer unten in der Mitte, gleicher Rand wie oben bei der Kopfzeile */
   left: 50%;
   margin: 0;
   transform: translateX(-50%);
   font-size: max(calc(22 * var(--u)), 13px);
-  line-height: var(--zeile);
+  line-height: 1.25;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -558,11 +554,11 @@ html[lang="en"] body [lang="de"] { display: none; }
     top: calc(74px + 1.25 * max(45 * var(--u), 26px) + .953 * max(32 * var(--u), 16px) - 11px);
     right: calc(var(--rand) - 8px); gap: 0; font-size: 13px;
   }
-  body:not(.page-project) .num-nav { top: 56px; }   /* Startseite: oben, neben dem Hinweis */
+  body:not(.page-project) .num-nav { top: 56px; }   /* Startseite: oben rechts */
   .num-nav > * { padding: 7px 8px; }           /* grössere Fläche zum Antippen */
 
   /* Startseite: Würfel untereinander */
-  .wuerfel-buehne { min-height: 100svh; padding: 88px 0 12px; }
+  .wuerfel-buehne { min-height: 100svh; padding: 50px 0; }
   .wuerfel-raster {
     --wuerfel-groesse: min(56vw, 29svh);
     --wuerfel-halbe-groesse: min(28vw, 14.5svh);
@@ -576,7 +572,7 @@ html[lang="en"] body [lang="de"] { display: none; }
     grid-column: 1;
     height: calc((100svh - 100px) / 2);
   }
-  .tipp-hinweis { --zeile: 16px; top: 62px; }   /* auf der Zeile der 01 */
+  .tipp-hinweis { bottom: 14px; }
 
   /* Projektseiten: Text lässt rechts Platz für die Nummern */
   .intro { max-width: none; padding: 62px 48px 0 var(--rand); gap: 20px; }
