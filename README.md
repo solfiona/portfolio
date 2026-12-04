@@ -15,6 +15,7 @@ schriftfamilie.html     06
 corporate-design.html   07
 illustration.html       08
 bilderarchiv.html       09
+about.html              10 (auch «über» in der Kopfzeile)
 css/style.css           alle Gestaltung
 js/main.js              Überblenden beim Seitenwechsel, Würfel, Maus, Videos
 img/<projekt>/          Bilder der Projektseiten (WebP, schon richtig zugeschnitten)
@@ -54,6 +55,4 @@ In `index.html` ist jeder Würfel ein `<div class="wuerfel" data-projektseite=".
 - **Rigid Square** und **DIN** sind lizenzierte Schriften. Auf deinem Mac werden sie angezeigt, wenn sie installiert sind. Für die Online-Version die Webfont-Dateien als `fonts/RigidSquare-Regular.woff2` und `fonts/DIN-Regular.woff2` ablegen (Lizenz prüfen).
 
 ## Noch offen
-- «about»-Seite (Link zeigt noch auf `#`)
-- Projekt 10
 - Animationen/Videos sind als Standbild eingebaut (z. B. Chum au mit, Nachklang). Für ein Video: `<img ...>` ersetzen durch `<video src="img/datei.mp4" autoplay muted loop playsinline></video>`.

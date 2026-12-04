@@ -338,3 +338,34 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
   }, { rootMargin: '400px 0px' });
   videos.forEach(function (v) { beobachter.observe(v); });
 })();
+
+/* ---------- Startseite: Hinweis wie mit einer Schreibmaschine tippen ---------- */
+(function () {
+  var hinweis = document.querySelector('.tipp-hinweis');
+  if (!hinweis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var START = 600;   // Pause nach dem Öffnen der Seite (ms)
+  var TEMPO = 28;     // Zeit pro Buchstabe (ms), leicht unregelmässig wie beim Tippen
+
+  var zeilen = hinweis.innerHTML.split('<br>');   // jede Zeile wird nacheinander getippt
+  hinweis.setAttribute('aria-label', zeilen.join(', '));
+  hinweis.textContent = '';
+  // Alle Buchstaben stehen schon unsichtbar da, so verschiebt sich beim Tippen nichts
+  var buchstaben = [];
+  zeilen.forEach(function (zeile, nr) {
+    if (nr > 0) hinweis.appendChild(document.createElement('br'));
+    zeile.split('').forEach(function (zeichen) {
+      var span = document.createElement('span');
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = zeichen;
+      hinweis.appendChild(span);
+      buchstaben.push(span);
+    });
+  });
+
+  var i = 0;
+  setTimeout(function tippen() {
+    buchstaben[i++].classList.add('is-getippt');
+    if (i < buchstaben.length) setTimeout(tippen, TEMPO * (0.6 + Math.random() * 0.9));
+  }, START);
+})();

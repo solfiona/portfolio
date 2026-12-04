@@ -85,6 +85,10 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
   font-size: max(calc(22 * var(--u)), 13px);
   line-height: 1.25;
 }
+/* Startseite: durchsichtig, damit der vergrösserte Würfel oben nicht abgeschnitten wird.
+   "difference" wie bei den Nummern: die Wörter bleiben auch über dem Würfel lesbar. */
+body:not(.page-project) .site-header { background: none; mix-blend-mode: difference; pointer-events: none; }
+body:not(.page-project) .site-header > * { pointer-events: auto; }
 .site-header > a:first-child { justify-self: start; }
 .site-header > a:last-child  { justify-self: end; grid-column: 3; }
 .site-header__title {
@@ -123,7 +127,11 @@ html[lang="en"] body [lang="de"] { display: none; }
 .num-nav {
   position: fixed;
   z-index: 50;
-  top: calc(206 * var(--u));
+  /* 01 steht auf der ersten Textzeile der Projektseiten:
+     Abstand oben + Titel + Abstand, dann auf die gleiche Grundlinie geschoben */
+  --text-oben: calc(170 * var(--u) - 1px);   /* 1px höher als die Textzeile */
+  top: calc(var(--text-oben) + 1.25 * max(45 * var(--u), 26px)
+            + .953 * max(32 * var(--u), 16px) - .841 * max(22 * var(--u), 12px));
   right: calc(20 * var(--u));
   display: flex;
   flex-direction: column;
@@ -162,6 +170,26 @@ html[lang="en"] body [lang="de"] { display: none; }
   background: var(--black);
 }
 
+/* Hinweis zwischen den Würfeln: gleiche Schrift und Grösse wie projects / about.
+   Liegt hinter den Würfeln. Die Buchstaben erscheinen nacheinander (Schreibmaschine). */
+.tipp-hinweis {
+  position: fixed;
+  /* auf der Zeile der Nummer 01 (gleiche Rechnung wie bei .num-nav) */
+  --zeile: calc(max(22 * var(--u), 12px) + 27.3 * var(--u));   /* Zeilenabstand wie bei den Nummern */
+  top: calc(170 * var(--u) - 1px + 1.25 * max(45 * var(--u), 26px)
+            + .953 * max(32 * var(--u), 16px) - .841 * max(22 * var(--u), 12px)
+            + max(9.75 * var(--u), 5.3px) - var(--zeile) / 2);
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  font-size: max(calc(22 * var(--u)), 13px);
+  line-height: var(--zeile);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tipp-hinweis span { visibility: hidden; }
+.tipp-hinweis span.is-getippt { visibility: visible; }
+
 /* Raster mit 6 Spalten; jeder Würfel belegt 3 davon */
 .wuerfel-raster {
   display: grid;
@@ -183,17 +211,25 @@ html[lang="en"] body [lang="de"] { display: none; }
   height: min(calc(820 * var(--u)), calc(100vh - 2rem));   /* nie höher als das Fenster */
   place-items: center;
   perspective: 60rem;
-  transition: transform .35s ease-out;
+  pointer-events: none;                    /* nur der Würfel selbst reagiert auf die Maus */
+  /* Maus weg: federt zurück wie ein losgelassenes Gummiband (Kurve einer echten Feder) */
+  transition: transform .4s cubic-bezier(.2, 1.8, .4, 1), z-index 0s .1s;   /* für ältere Browser */
+  transition: transform .75s linear(0, 0.023, 0.085, 0.174, 0.281, 0.396, 0.513, 0.626, 0.731, 0.825, 0.906, 0.974, 1.028, 1.068, 1.097, 1.116, 1.125, 1.126, 1.122, 1.113, 1.101, 1.087, 1.072, 1.057, 1.043, 1.031, 1.019, 1.009, 1.001, 0.995, 0.99, 0.987, 0.985, 0.984, 0.984, 0.985, 0.986, 0.988, 0.99, 0.991, 0.993, 0.995, 0.997, 0.998, 0.999, 1, 1.001, 1.001, 1.002, 1.002, 1), z-index 0s .1s;
 }
 /* Maus auf dem Würfel (oder beim Drehen / mit Tab gewählt): grösser.
    Sobald die Maus weg ist, wieder Originalgrösse. */
 .wuerfel-szene:has(.wuerfel:hover),
 .wuerfel-szene:has(.wuerfel:focus-visible),
 .wuerfel-szene:has(.wuerfel--ziehen) {
-  transform: scale(1.15);
+  /* rückt dabei zur Mitte: überlappt den anderen Würfel leicht, die Nummern bleiben frei */
+  transform: translate(var(--zur-mitte), 0) scale(var(--gross, 1.6));
+  z-index: 1;
+  transition: transform .6s ease-in-out;   /* Maus drauf: wächst sanft */
 }
+.wuerfel-szene            { --zur-mitte: 9vw; }
+.wuerfel-szene:last-child { --zur-mitte: -9vw; }
 @media (prefers-reduced-motion: reduce) {
-  .wuerfel-szene { transition: none; }
+  .wuerfel-szene { transition: none !important; }
 }
 
 /* Der Würfel selbst. preserve-3d sorgt dafür, dass die sechs Seiten
@@ -203,6 +239,7 @@ html[lang="en"] body [lang="de"] { display: none; }
   width: var(--wuerfel-groesse);
   aspect-ratio: 1;
   transform-style: preserve-3d;
+  pointer-events: auto;
   animation: wuerfel-drehen 8s cubic-bezier(0.36, 0, 0.64, 1) infinite;
 }
 
@@ -509,10 +546,43 @@ html[lang="en"] body [lang="de"] { display: none; }
   line-height: 1.25;
 }
 
-/* Kleine Bildschirme: Text darf über die volle Breite laufen */
+/* ==========================================================
+   HANDY (bis 700 px Breite)
+   ========================================================== */
 @media (max-width: 700px) {
-  .intro { max-width: none; padding-right: 20px; padding-top: 80px; gap: 20px; }
+  :root { --rand: 12px; }
+
+  /* Kopfzeile und Nummern: bleiben, nur etwas kompakter */
+  .site-header { padding: 14px var(--rand); }
+  .num-nav {
+    top: calc(74px + 1.25 * max(45 * var(--u), 26px) + .953 * max(32 * var(--u), 16px) - 11px);
+    right: calc(var(--rand) - 8px); gap: 0; font-size: 13px;
+  }
+  body:not(.page-project) .num-nav { top: 56px; }   /* Startseite: oben, neben dem Hinweis */
+  .num-nav > * { padding: 7px 8px; }           /* grössere Fläche zum Antippen */
+
+  /* Startseite: Würfel untereinander */
+  .wuerfel-buehne { min-height: 100svh; padding: 88px 0 12px; }
+  .wuerfel-raster {
+    --wuerfel-groesse: min(56vw, 29svh);
+    --wuerfel-halbe-groesse: min(28vw, 14.5svh);
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+  .wuerfel-szene,
+  .wuerfel-szene:last-child {
+    --zur-mitte: 0px;
+    --gross: 1.2;
+    grid-column: 1;
+    height: calc((100svh - 100px) / 2);
+  }
+  .tipp-hinweis { --zeile: 16px; top: 62px; }   /* auf der Zeile der 01 */
+
+  /* Projektseiten: Text lässt rechts Platz für die Nummern */
+  .intro { max-width: none; padding: 62px 48px 0 var(--rand); gap: 20px; }
   .intro__meta { margin-top: 0; gap: 4px 16px; }
   .stack { margin-top: 48px; }
-  .num-nav { display: none; }
+  .process-title { padding-left: var(--rand); }
+  /* Einzelne Bilder: kleine werden kaum kleiner, grosse so breit wie am Computer */
+  .stack > .tile { width: min(85.5vw, 40vw + .55 * var(--w) * var(--u)); }
 }

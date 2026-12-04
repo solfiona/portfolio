@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=46">
+  <link rel="stylesheet" href="css/style.css?v=71">
 </head>
 <body data-cursor="projects">   <!-- Wort im Maus-Anzeiger, wenn man über nichts fährt -->
   <!-- Kopfzeile (auf allen Seiten gleich) -->
@@ -17,7 +17,7 @@
     <a href="index.html"><span lang="de">projekte</span><span lang="en">projects</span></a>
     <!-- Sprachwahl: Texte stehen doppelt im HTML (lang="de" / lang="en"), gesteuert in js/main.js -->
     <div class="sprachwahl" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="en" aria-pressed="false">en</button><span aria-hidden="true">/</span><button type="button" data-sprache="de" aria-pressed="true">de</button></div>
-    <a href="#"><span lang="de">über</span><span lang="en">about</span></a>        <!-- about-Seite folgt -->
+    <a href="about.html"><span lang="de">über</span><span lang="en">about</span></a>
   </header>
 
   <!-- Nummern-Navigation rechts (auf allen Seiten gleich) -->
@@ -30,14 +30,16 @@
     <a href="schriftfamilie.html" data-titel="Schriftfamilie" data-titel-en="Typeface Family" aria-label="Schriftfamilie">06</a>
     <a href="corporate-design.html" data-titel="Corporate Design" aria-label="Corporate Design">07</a>
     <a href="illustration.html" data-titel="Illustration" aria-label="Illustration">08</a>
-    <a href="bilderarchiv.html" data-titel="Bilderarchiv" data-titel-en="Image Archive" aria-label="Bilderarchiv">09</a>
-    <span class="is-empty">10</span>   <!-- Seite folgt -->
+    <a href="bilderarchiv.html" data-titel="img archive" aria-label="Bilderarchiv">09</a>
+    <a href="about.html" data-titel="Über" data-titel-en="About" aria-label="Über">10</a>
   </nav>
 
   <!-- Würfel: Jeder Würfel dreht sich von selbst und lässt sich mit der
        Maus ziehen. Ein Klick (ohne Ziehen) öffnet die Projektseite aus
        data-projektseite. Gesteuert wird das in js/main.js. -->
   <main class="wuerfel-buehne">
+    <!-- Hinweis in der Mitte: wird beim Öffnen getippt (js/main.js) -->
+    <p class="tipp-hinweis">*click img for project</p>
     <ul class="wuerfel-raster">
       <li class="wuerfel-szene">
         <div class="wuerfel" role="link" tabindex="0" data-projektseite="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Projekt Chum au mit! öffnen">
@@ -48,7 +50,7 @@
             <!-- vorn: Chum au mit (gelb/rot, Typo) -->
             <div class="wuerfel__seite wuerfel__seite--vorn" data-projektseite="chum-au-mit.html" data-titel="Chum au mit!"><img class="wuerfel__bild" src="img/wuerfel-1/seite-4.webp" alt="" width="1400" height="1400" draggable="false"></div>
             <!-- rechts: Kind mit Ball (grün, Foto) -->
-            <div class="wuerfel__seite wuerfel__seite--rechts" data-projektseite="bilderarchiv.html" data-titel="Bilderarchiv"><img class="wuerfel__bild" src="img/wuerfel-1/seite-6.webp" alt="" width="1400" height="1400" draggable="false"></div>
+            <div class="wuerfel__seite wuerfel__seite--rechts" data-projektseite="bilderarchiv.html" data-titel="img archive"><img class="wuerfel__bild" src="img/wuerfel-1/seite-6.webp" alt="" width="1400" height="1400" draggable="false"></div>
             <!-- hinten: Nachklang-Animation (schwarz/weiss, Typo) -->
             <div class="wuerfel__seite wuerfel__seite--hinten" data-projektseite="nachklang.html" data-titel="Nachklang"><video class="wuerfel__video" autoplay muted loop playsinline poster="img/wuerfel-1/seite-3.webp" width="1162" height="1162" draggable="false" aria-hidden="true"><source src="img/wuerfel-1/seite-3.mp4" type="video/mp4"></video></div>
             <!-- links: Motherboard (schwarz/weiss, Grafik) -->
@@ -61,26 +63,26 @@
         </div>
       </li>
       <li class="wuerfel-szene">
-        <div class="wuerfel" role="link" tabindex="0" data-projektseite="bilderarchiv.html" data-titel="Bilderarchiv" aria-label="Projekt Bilderarchiv öffnen">
+        <div class="wuerfel" role="link" tabindex="0" data-projektseite="bilderarchiv.html" data-titel="img archive" aria-label="Projekt Bilderarchiv öffnen">
           <div class="wuerfel__drehung">
             <!-- vorn: Würfel-Foto (dunkelgrau/violett, Foto) -->
-            <div class="wuerfel__seite wuerfel__seite--vorn" data-projektseite="bilderarchiv.html" data-titel="Bilderarchiv"><img class="wuerfel__bild" src="img/wuerfel-2/seite-6.webp" alt="" width="1400" height="1400" draggable="false"></div>
-            <!-- rechts: f-Buchstabe (schwarz/weiss, Typo) -->
-            <div class="wuerfel__seite wuerfel__seite--rechts" data-projektseite="corporate-design.html" data-titel="Corporate Design"><img class="wuerfel__bild" src="img/wuerfel-2/seite-2.webp" alt="" width="1400" height="1400" draggable="false"></div>
+            <div class="wuerfel__seite wuerfel__seite--vorn" data-projektseite="bilderarchiv.html" data-titel="img archive"><img class="wuerfel__bild" src="img/wuerfel-2/seite-6.webp" alt="" width="1400" height="1400" draggable="false"></div>
+            <!-- rechts: LND (bunt, Zeichnung) -->
+            <div class="wuerfel__seite wuerfel__seite--rechts" data-projektseite="lnd-kassenzettel.html" data-titel="der LND Kassenzettel"><img class="wuerfel__bild" src="img/wuerfel-2/seite-1.webp" alt="" width="1400" height="1400" draggable="false"></div>
             <!-- hinten: Illustration (gelb, Zeichnung) -->
             <div class="wuerfel__seite wuerfel__seite--hinten" data-projektseite="illustration.html" data-titel="Illustration"><img class="wuerfel__bild" src="img/wuerfel-2/seite-4.webp" alt="" width="1400" height="1400" draggable="false"></div>
             <!-- links: Demo (pink/rot, Foto) -->
-            <div class="wuerfel__seite wuerfel__seite--links" data-projektseite="bilderarchiv.html" data-titel="Bilderarchiv"><img class="wuerfel__bild" src="img/wuerfel-2/seite-3.webp" alt="" width="1400" height="1400" draggable="false"></div>
+            <div class="wuerfel__seite wuerfel__seite--links" data-projektseite="bilderarchiv.html" data-titel="img archive"><img class="wuerfel__bild" src="img/wuerfel-2/seite-3.webp" alt="" width="1400" height="1400" draggable="false"></div>
             <!-- oben: Bücherstapel (weiss/grau, Foto) -->
             <div class="wuerfel__seite wuerfel__seite--oben" data-projektseite="illustration.html" data-titel="Illustration"><img class="wuerfel__bild" src="img/wuerfel-2/seite-5.webp" alt="" width="1400" height="1400" draggable="false"></div>
-            <!-- unten: LND (bunt, Zeichnung) -->
-            <div class="wuerfel__seite wuerfel__seite--unten" data-projektseite="lnd-kassenzettel.html" data-titel="der LND Kassenzettel"><img class="wuerfel__bild" src="img/wuerfel-2/seite-1.webp" alt="" width="1400" height="1400" draggable="false"></div>
+            <!-- unten: f-Buchstabe (schwarz/weiss, Typo) -->
+            <div class="wuerfel__seite wuerfel__seite--unten" data-projektseite="corporate-design.html" data-titel="Corporate Design"><img class="wuerfel__bild" src="img/wuerfel-2/seite-2.webp" alt="" width="1400" height="1400" draggable="false"></div>
           </div>
         </div>
       </li>
     </ul>
   </main>
 
-  <script src="js/main.js?v=46"></script>
+  <script src="js/main.js?v=71"></script>
 </body>
 </html>

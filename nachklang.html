@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=46">
+  <link rel="stylesheet" href="css/style.css?v=71">
 </head>
 <body class="page-project page-nachklang" data-cursor="Nachklang">
   <!-- Kopfzeile (auf allen Projektseiten gleich) -->
@@ -17,7 +17,7 @@
     <a href="index.html"><span lang="de">projekte</span><span lang="en">projects</span></a>
     <!-- Sprachwahl: Texte stehen doppelt im HTML (lang="de" / lang="en"), gesteuert in js/main.js -->
     <div class="sprachwahl" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="en" aria-pressed="false">en</button><span aria-hidden="true">/</span><button type="button" data-sprache="de" aria-pressed="true">de</button></div>
-    <a href="#"><span lang="de">über</span><span lang="en">about</span></a>        <!-- about-Seite folgt -->
+    <a href="about.html"><span lang="de">über</span><span lang="en">about</span></a>
   </header>
 
   <!-- Nummern-Navigation rechts (auf allen Seiten gleich) -->
@@ -30,13 +30,13 @@
     <a href="schriftfamilie.html" data-titel="Schriftfamilie" data-titel-en="Typeface Family" aria-label="Schriftfamilie">06</a>
     <a href="corporate-design.html" data-titel="Corporate Design" aria-label="Corporate Design">07</a>
     <a href="illustration.html" data-titel="Illustration" aria-label="Illustration">08</a>
-    <a href="bilderarchiv.html" data-titel="Bilderarchiv" data-titel-en="Image Archive" aria-label="Bilderarchiv">09</a>
-    <span class="is-empty">10</span>   <!-- Seite folgt -->
+    <a href="bilderarchiv.html" data-titel="img archive" aria-label="Bilderarchiv">09</a>
+    <a href="about.html" data-titel="Über" data-titel-en="About" aria-label="Über">10</a>
   </nav>
 
   <main class="project">
     <!-- Einleitung -->
-    <section class="intro" style="--intro-gap:60;">
+    <section class="intro" style="--intro-gap:50; --meta-before:60;">
       <h1 class="intro__title"><span lang="de">Nachklang</span><span lang="en">Afterglow</span></h1>
       <div class="intro__lead" lang="de">
         <p>Können wir Musik sehen? Welche Typografie und Bewegungen braucht es, um sie auf eine gewisse Weise darzustellen? Mit diesen Fragen entstand meine Animation für die Master-Abschlusskonzerte der Hochschule Luzern Musik. Aufeinanderfolgende Klänge fliessen durch das Bild, so wie ein Klang durch unsere Ohren fliesst. Er hinterlässt dabei einen Nachklang, während der nächste schon folgt. Es gibt keine stille Sekunde. Zum Schluss fallen alle Klänge zusammen und beenden diese kurze stumme Komposition.</p>
@@ -48,7 +48,7 @@
     </section>
 
     <!-- Bilder: alle Masse in Figma-Pixeln (--w = Breite, --h = Höhe) -->
-    <section class="stack" style="--mt:186;">
+    <section class="stack" style="--mt:196;">
       <figure class="tile" style="--w:750; --h:1055;"><video class="lazy-video" muted loop playsinline preload="none" poster="videos/nachklang/01-poster.webp" data-src="videos/nachklang/01.mp4" aria-label="Nachklang – Animation"></video></figure>
       <div class="stack__row" style="--gap:60;">
         <figure class="tile" style="--w:520; --h:727;"><img src="img/nachklang/01.webp" width="842" height="1177" alt="Nachklang – Bild 1" loading="lazy" decoding="async"></figure>
@@ -73,6 +73,6 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=46"></script>
+  <script src="js/main.js?v=71"></script>
 </body>
 </html>
