@@ -38,7 +38,6 @@
      46 % der Fensterhöhe. So passt er auch in breite, niedrige Fenster. */
   --wuerfel-groesse: min(25vw, 46vh);
   --wuerfel-halbe-groesse: min(12.5vw, 23vh);   /* Abstand jeder Seite zur Würfelmitte */
-  --wuerfel-rahmen: #00000033;
   --wuerfel-leer: #171717;                      /* Grund hinter dem freigestellten PNG */
   /* 6-Spalten-Raster aus Figma, in dem die Würfel stehen */
   --raster-spaltenbreite: calc(241.33 * var(--u));   /* Rand links und rechts: 20 */
@@ -174,7 +173,7 @@ html[lang="en"] body [lang="de"] { display: none; }
    Liegt hinter den Würfeln. Die Buchstaben erscheinen nacheinander (Schreibmaschine). */
 .tipp-hinweis {
   position: fixed;
-  bottom: calc(20 * var(--u));   /* immer unten in der Mitte, gleicher Rand wie oben bei der Kopfzeile */
+  bottom: calc(20 * var(--u) + 15px);   /* immer unten in der Mitte */
   left: 50%;
   margin: 0;
   transform: translateX(-50%);
@@ -213,17 +212,30 @@ html[lang="en"] body [lang="de"] { display: none; }
   transition: transform .75s linear(0, 0.023, 0.085, 0.174, 0.281, 0.396, 0.513, 0.626, 0.731, 0.825, 0.906, 0.974, 1.028, 1.068, 1.097, 1.116, 1.125, 1.126, 1.122, 1.113, 1.101, 1.087, 1.072, 1.057, 1.043, 1.031, 1.019, 1.009, 1.001, 0.995, 0.99, 0.987, 0.985, 0.984, 0.984, 0.985, 0.986, 0.988, 0.99, 0.991, 0.993, 0.995, 0.997, 0.998, 0.999, 1, 1.001, 1.001, 1.002, 1.002, 1), z-index 0s .1s;
 }
 /* Maus auf dem Würfel (oder beim Drehen / mit Tab gewählt): grösser.
-   Sobald die Maus weg ist, wieder Originalgrösse. */
-.wuerfel-szene:has(.wuerfel:hover),
-.wuerfel-szene:has(.wuerfel:focus-visible),
+   Sobald die Maus weg ist, wieder Originalgrösse.
+   Welcher Würfel gerade gross ist (.ist-aktiv), entscheidet js/main.js. */
+.wuerfel-szene.ist-aktiv,
+.wuerfel-raster:not(:has(.ist-aktiv)) .wuerfel-szene:has(.wuerfel:focus-visible),
 .wuerfel-szene:has(.wuerfel--ziehen) {
   /* rückt dabei zur Mitte: überlappt den anderen Würfel leicht, die Nummern bleiben frei */
   transform: translate(var(--zur-mitte), 0) scale(var(--gross, 1.6));
   z-index: 1;
-  transition: transform .6s ease-in-out;   /* Maus drauf: wächst sanft */
+  transition: transform .35s ease-in-out;   /* Maus drauf: wächst sanft */
+}
+/* Wechsel von einem Würfel zum anderen: Der alte macht sofort Platz, ohne Nachfedern */
+.wuerfel-raster:has(.ist-aktiv) .wuerfel-szene:not(.ist-aktiv, :has(.wuerfel--ziehen)) {
+  transition: transform .25s ease-out;
 }
 .wuerfel-szene            { --zur-mitte: 9vw; }
 .wuerfel-szene:last-child { --zur-mitte: -9vw; }
+/* Maus auf den Nummern: Der rechte Würfel wird kleiner und rückt nach links,
+   gerade so weit, dass auch der längste Projekttitel auf Schwarz steht. */
+@media (hover: hover) and (min-width: 701px) {
+  body:has(.num-nav:hover) .wuerfel-szene:last-child {
+    transform: translateX(-10.5vw) scale(.78);
+    transition: transform .4s ease-in-out;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .wuerfel-szene { transition: none !important; }
 }
@@ -269,14 +281,13 @@ html[lang="en"] body [lang="de"] { display: none; }
 }
 
 /* ---------- Maus-Anzeiger ----------
-   Normalerweise ein kleiner weisser Punkt mit einem Schatten-Punkt,
-   der etwas später nachkommt. Über den Nummern: Pille mit Projekttitel.
+   Normalerweise ein kleiner Würfel mit einem Schweif aus drei
+   immer kleineren Würfeln. Über den Nummern: Pille mit Projekttitel.
    Gesteuert in js/main.js. Nur mit einer Maus, nicht auf dem Touchscreen. */
 @media (hover: hover) and (pointer: fine) {
   html, html * { cursor: none !important; }
 }
 .cursor-punkt,
-.cursor-schatten,
 .cursor-titel {
   position: fixed;
   top: 0;
@@ -333,30 +344,55 @@ html[lang="en"] body [lang="de"] { display: none; }
   --mini-2: rgb(255 230 0);
   --mini-3: rgb(255 30 30);
 }
-.page-lnd            { --mini-1: #b3b3b3; --mini-2: #fff;    --mini-3: #000; }    /* 01 London */
+.page-lnd            { --mini-1: #a4abb3; --mini-2: #fff;    --mini-3: #000; }    /* 01 London */
 .page-nachklang      { --mini-1: #b3b3b3; --mini-2: #000;    --mini-3: #fff; }    /* 03 Nachklang */
-.page-moins          { --mini-1: #97c765; --mini-2: #fff;    --mini-3: #000; }    /* 04 Moins de 7` */
+.page-moins          { --mini-1: #589c70; --mini-2: #fff;    --mini-3: #000; }    /* 04 Moins de 7` */
 .page-blocker        { --mini-1: #970017; --mini-2: #000;    --mini-3: #fff; }    /* 05 Font: Blocker */
 .page-schriftfamilie { --mini-1: #000;    --mini-2: #f30004; --mini-3: #fff; }    /* 06 Schriftfamilie */
-.page-corporate      { --mini-1: #000;    --mini-2: #fff;    --mini-3: #69b76a; } /* 07 Corporate Design */
-.page-project .mini-wuerfel__seite--vorn,
-.page-project .mini-wuerfel__seite--hinten { background: var(--mini-1); }
-.page-project .mini-wuerfel__seite--rechts,
-.page-project .mini-wuerfel__seite--links  { background: var(--mini-2); }
-.page-project .mini-wuerfel__seite--oben,
-.page-project .mini-wuerfel__seite--unten  { background: var(--mini-3); }
+.page-corporate      { --mini-1: #000;    --mini-2: #fff;    --mini-3: #05d707; } /* 07 Corporate Design */
+.page-archiv         { --mini-1: #d6caa3; --mini-2: #1e3554; --mini-3: #e72966; } /* 09 img archive */
+/* 08 Illustration: bunt wie auf der Startseite, darum hier ausgenommen */
+.page-project:where(:not(.page-illustration)) .mini-wuerfel__seite--vorn,
+.page-project:where(:not(.page-illustration)) .mini-wuerfel__seite--hinten { background: var(--mini-1); }
+.page-project:where(:not(.page-illustration)) .mini-wuerfel__seite--rechts,
+.page-project:where(:not(.page-illustration)) .mini-wuerfel__seite--links  { background: var(--mini-2); }
+.page-project:where(:not(.page-illustration)) .mini-wuerfel__seite--oben,
+.page-project:where(:not(.page-illustration)) .mini-wuerfel__seite--unten  { background: var(--mini-3); }
+/* 01 London: echte Silberoberfläche (img/silber.webp, links dunkel, rechts fast weiss).
+   Sie gleitet hin und her, so wandert das Licht über die Seite. */
+.page-lnd .mini-wuerfel__seite--vorn,
+.page-lnd .mini-wuerfel__seite--hinten {
+  background: #b9bac2 url("../img/silber.webp") 0 50% / 130% 115%;
+  filter: saturate(.6) brightness(.89) contrast(1.6);   /* so klein wirkt Silber sonst matt */
+  animation: silber 2.4s ease-in-out infinite alternate;
+}
+@keyframes silber { to { background-position: 100% 50%; } }
+/* Lichtstrahl: schiesst aus dem Würfel ins All, sobald eine silberne Seite
+   auftaucht (js/main.js). "difference": auf Weiss wird er dunkel und bleibt sichtbar. */
+.cursor-strahl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 98;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.cursor-strahl span {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 340px;                 /* Länge des Strahls */
+  height: 2px;
+  background: linear-gradient(90deg, #fff, rgb(255 255 255 / .45) 35%, rgb(255 255 255 / .12) 70%, transparent);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);   /* wird in der Ferne immer dünner */
+  transform-origin: 0 50%;
+  opacity: 0;
+}
 /* Titel-Pille über dem Bereich mit weissem Hintergrund: schwarz, 30 % */
 .cursor-titel.auf-hell { background: rgb(0 0 0 / .3); }
 @media (prefers-reduced-motion: reduce) {
   .mini-wuerfel { animation: none; transform: rotateX(-20deg) rotateY(30deg); }
-}
-.cursor-schatten {
-  z-index: 99;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / .18);  /* zarter Schatten, kommt später nach */
-  filter: blur(3px);
+  .page-lnd .mini-wuerfel__seite { animation: none !important; }
 }
 .cursor-titel {
   padding: .5em 1.2em .55em;
@@ -369,7 +405,6 @@ html[lang="en"] body [lang="de"] { display: none; }
   white-space: nowrap;
 }
 .cursor-punkt.is-sichtbar,
-.cursor-schatten.is-sichtbar,
 .cursor-titel.is-sichtbar { opacity: 1; }
 
 /* Kippt der Würfel zu stark, richtet er sich sanft wieder auf */
@@ -381,9 +416,7 @@ html[lang="en"] body [lang="de"] { display: none; }
    um die halbe Würfelgrösse nach aussen geschoben (translateZ). */
 .wuerfel__seite {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border: 1px solid var(--wuerfel-rahmen);
+  inset: 0;                     /* kein overflow: hidden, sonst reagiert der drehende Würfel nicht immer auf die Maus */
   backface-visibility: hidden;  /* Rückseiten ausblenden, sonst schimmern sie durch */
 }
 
@@ -398,8 +431,10 @@ html[lang="en"] body [lang="de"] { display: none; }
 .wuerfel__bild,
 .wuerfel__video {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 102%;                  /* 1 % über jede Kante hinaus … */
+  height: 102%;
+  margin: -1%;
+  clip-path: inset(calc(100% / 102));   /* … und dort abgeschnitten: helle Bildränder sind weg */
   max-width: none;
   object-fit: cover;            /* Bild füllt die Seite, ohne verzerrt zu werden */
   -webkit-user-drag: none;
@@ -572,7 +607,7 @@ html[lang="en"] body [lang="de"] { display: none; }
     grid-column: 1;
     height: calc((100svh - 100px) / 2);
   }
-  .tipp-hinweis { bottom: 14px; }
+  .tipp-hinweis { bottom: 29px; }
 
   /* Projektseiten: Text lässt rechts Platz für die Nummern */
   .intro { max-width: none; padding: 62px 48px 0 var(--rand); gap: 20px; }

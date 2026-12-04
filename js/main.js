@@ -170,10 +170,75 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
 
 
 /* ==========================================================
+   Welcher Würfel ist gross?
+   - Sobald die Maus einen Würfel nur leicht berührt, wächst er.
+   - Er bleibt gross, solange die Maus in seiner Nähe ist. Die Flächen sind
+     fest und hängen nicht von der Drehung ab: So zuckt nichts, wenn die Maus
+     am Rand ein bisschen wackelt.
+   - Richtung anderer Würfel: wechselt direkt, auch wo sie sich überlappen.
+   ========================================================== */
+(function () {
+  var raster = document.querySelector('.wuerfel-raster');
+  if (!raster) return;
+  var szenen = Array.from(raster.querySelectorAll('.wuerfel-szene'));
+  var SPIELRAUM = 60;         // px über die Mitte hinaus, bevor es zum anderen wechselt
+  var LOSLASSEN_MS = 120;     // so lange muss die Maus weg sein, bis der Würfel zurückfedert
+  var aktiv = null;
+  var timer = null;
+
+  function setzen(szene) {
+    clearTimeout(timer);
+    timer = null;
+    if (szene === aktiv) return;
+    if (aktiv) aktiv.classList.remove('ist-aktiv');
+    if (szene) szene.classList.add('ist-aktiv');
+    aktiv = szene;
+  }
+
+  // Abstand der Maus zur Würfelmitte, gemessen an der Würfelgrösse in Ruhe.
+  // offset… ignoriert die Vergrösserung, darum bleibt die Fläche immer gleich.
+  function lage(szene, e) {
+    var r = raster.getBoundingClientRect();
+    var stil = getComputedStyle(szene);
+    var x = e.clientX - (r.left + szene.offsetLeft - raster.offsetLeft + szene.offsetWidth / 2);
+    var y = e.clientY - (r.top + szene.offsetTop - raster.offsetTop + szene.offsetHeight / 2);
+    var groesse = szene.querySelector('.wuerfel').offsetWidth;
+    var gross = parseFloat(stil.getPropertyValue('--gross')) || 1.6;
+    var versatz = (parseFloat(stil.getPropertyValue('--zur-mitte')) || 0) * window.innerWidth / 100;
+    function im(dx, halb) { return Math.abs(x - dx) < halb * groesse && Math.abs(y) < halb * groesse; }
+    return {
+      szene: szene,
+      abstand: Math.hypot(x, y),
+      beruehrt: im(0, .68),                               // Würfel in Ruhe, plus ein paar px
+      nahe: im(0, .9) || im(versatz, .65 * gross + .05)   // ruhender oder vergrösserter Würfel
+    };
+  }
+
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || raster.querySelector('.wuerfel--ziehen')) return;
+    if (e.target.closest('a, button, .num-nav')) { setzen(null); return; }
+
+    var lagen = szenen.map(function (s) { return lage(s, e); });
+    var ziel = lagen.reduce(function (a, b) { return b.abstand < a.abstand ? b : a; });
+    var jetzt = lagen.find(function (l) { return l.szene === aktiv; });
+    // Der grosse Würfel behält die Maus, bis sie deutlich näher beim anderen ist
+    if (jetzt && jetzt.abstand - ziel.abstand < 2 * SPIELRAUM) ziel = jetzt;
+
+    if (ziel.beruehrt || e.target.closest('.wuerfel') || (aktiv && ziel.nahe)) {
+      setzen(ziel.szene);
+    } else if (aktiv && !timer) {
+      timer = setTimeout(function () { setzen(null); }, LOSLASSEN_MS);
+    }
+  });
+  document.documentElement.addEventListener('mouseleave', function () { setzen(null); });
+})();
+
+
+/* ==========================================================
    Maus-Anzeiger
    - Normalerweise: ein kleiner drehender 3D-Würfel, der der Maus leicht
-     verzögert folgt, mit einem "Schatten"-Punkt dahinter,
-     der noch etwas später nachkommt (zeitlich verschoben).
+     verzögert folgt. Beim Bewegen zieht er drei gleiche Würfel hinter
+     sich her, jeder kleiner als der davor. Steht die Maus, sind sie weg.
    - Über den Nummern: eine Pille mit dem Projekttitel (data-titel).
      Die Pille liegt links von der Maus, damit sie am rechten Rand
      nicht abgeschnitten wird.
@@ -181,11 +246,17 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-  // Wie stark der Punkt hinterherhinkt: 1 = sofort, kleiner = träger
+  // Wie stark der Würfel hinterherhinkt: 1 = sofort, kleiner = träger
   var FOLGEN_PUNKT = 0.35;
-  var FOLGEN_SCHATTEN = 0.12;
+  // Die drei Würfel dahinter: Grösse (1 = wie der Maus-Würfel) und Abstand zum Würfel davor in px
+  var ECHOS = [
+    { groesse: .75, abstand: 16 },
+    { groesse: .55, abstand: 12 },
+    { groesse: .4,  abstand: 9 }
+  ];
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    FOLGEN_PUNKT = FOLGEN_SCHATTEN = 1;
+    FOLGEN_PUNKT = 1;
+    ECHOS = [];
   }
 
   function element(klasse) {
@@ -195,18 +266,28 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
     document.body.appendChild(el);
     return el;
   }
-  var schatten = element('cursor-schatten');
-  var punkt = element('cursor-punkt');
-  // Im Punkt steckt ein kleiner 3D-Würfel, der sich wie die grossen dreht
-  punkt.innerHTML = '<div class="mini-wuerfel">' +
-    ['vorn', 'hinten', 'rechts', 'links', 'oben', 'unten'].map(function (seite) {
-      return '<span class="mini-wuerfel__seite mini-wuerfel__seite--' + seite + '"></span>';
-    }).join('') + '</div>';
+  // Jeder Würfel besteht aus sechs Seiten und dreht sich wie die grossen
+  function miniWuerfel() {
+    var el = element('cursor-punkt');
+    el.innerHTML = '<div class="mini-wuerfel">' +
+      ['vorn', 'hinten', 'rechts', 'links', 'oben', 'unten'].map(function (seite) {
+        return '<span class="mini-wuerfel__seite mini-wuerfel__seite--' + seite + '"></span>';
+      }).join('') + '</div>';
+    return el;
+  }
+  // Der kleinste Würfel kommt zuerst ins HTML: So liegt er ganz hinten
+  var echos = ECHOS.slice().reverse().map(function (echo) {
+    var el = miniWuerfel();
+    el.style.transition = 'none';   // nie halb durchsichtig: entweder ganz da oder weg
+    return { el: el, groesse: echo.groesse, abstand: echo.abstand, x: -100, y: -100 };
+  }).reverse();
+  var zuletztBewegt = 0;
+  var schnur = 0;                   // 1 = Schweif ganz ausgezogen, 0 = hinter dem Maus-Würfel
+  var punkt = miniWuerfel();
   var pille = element('cursor-titel');
 
   var maus = { x: -100, y: -100 };
   var p = { x: -100, y: -100 };
-  var sch = { x: -100, y: -100 };
   var imFenster = false;
   var aufNummer = false;
 
@@ -215,8 +296,9 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
     maus.x = e.clientX;
     maus.y = e.clientY;
     if (!imFenster) {             // erster Kontakt: nicht von der Ecke her einfliegen
-      p.x = sch.x = maus.x;
-      p.y = sch.y = maus.y;
+      p.x = maus.x;
+      p.y = maus.y;
+      echos.forEach(function (echo) { echo.x = maus.x; echo.y = maus.y; });
       imFenster = true;
     }
 
@@ -238,7 +320,6 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
   function sichtbarkeit() {
     pille.classList.toggle('is-sichtbar', imFenster && aufNummer);
     punkt.classList.toggle('is-sichtbar', imFenster && !aufNummer);
-    schatten.classList.toggle('is-sichtbar', imFenster && !aufNummer);
   }
 
   document.documentElement.addEventListener('mouseleave', function () {
@@ -246,13 +327,51 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
     sichtbarkeit();
   });
 
+  // 01 London: Jedes Mal, wenn eine silberne Seite (vorn/hinten) auftaucht,
+  // schiesst ein feiner Lichtstrahl in ihre Richtung und verliert sich in der Ferne.
+  var strahl = document.body.classList.contains('page-lnd') &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches && element('cursor-strahl');
+  var mini = punkt.firstChild;
+  var silberSeite = 0;            // 1 = vorn, -1 = hinten, 0 = keine gut sichtbar
+  function lichtstrahl() {
+    strahl.style.transform = 'translate(' + p.x + 'px, ' + p.y + 'px)';
+    var m = new DOMMatrix(getComputedStyle(mini).transform);   // m31–m33: wohin die Vorderseite zeigt
+    var seite = Math.abs(m.m33) > .35 ? Math.sign(m.m33) : 0;
+    if (seite === silberSeite) return;
+    silberSeite = seite;
+    if (!seite || !imFenster || aufNummer) return;
+    var dreh = 'rotate(' + Math.atan2(m.m32 * seite, m.m31 * seite) + 'rad) ';
+    var licht = document.createElement('span');
+    strahl.appendChild(licht);
+    licht.animate([
+      { transform: dreh + 'scaleX(0)',   opacity: 0 },
+      { transform: dreh + 'scaleX(.55)', opacity: 1, offset: .2 },
+      { transform: dreh + 'scaleX(1)',   opacity: 0 }
+    ], { duration: 1300, easing: 'cubic-bezier(.2, .7, .3, 1)' }).onfinish = function () { licht.remove(); };
+  }
+
   function bild() {
     p.x += (maus.x - p.x) * FOLGEN_PUNKT;
     p.y += (maus.y - p.y) * FOLGEN_PUNKT;
-    sch.x += (maus.x - sch.x) * FOLGEN_SCHATTEN;
-    sch.y += (maus.y - sch.y) * FOLGEN_SCHATTEN;
     punkt.style.transform = 'translate(' + p.x + 'px, ' + p.y + 'px) translate(-50%, -50%)';
-    schatten.style.transform = 'translate(' + sch.x + 'px, ' + sch.y + 'px) translate(-50%, -50%)';
+    // Schweif: Jeder Würfel wird wie an einer Schnur vom Würfel davor gezogen
+    var jetzt = performance.now();
+    if (Math.hypot(maus.x - p.x, maus.y - p.y) > 1) zuletztBewegt = jetzt;
+    // Steht die Maus, rutschen die Würfel hinter den Maus-Würfel und sind weg
+    schnur += ((jetzt - zuletztBewegt < 60 ? 1 : 0) - schnur) * .3;
+    var davor = p;
+    echos.forEach(function (echo) {
+      var dx = echo.x - davor.x, dy = echo.y - davor.y, weit = Math.hypot(dx, dy);
+      var abstand = echo.abstand * schnur;
+      if (weit > abstand) {
+        echo.x = davor.x + dx / weit * abstand;
+        echo.y = davor.y + dy / weit * abstand;
+      }
+      echo.el.style.transform = 'translate(' + echo.x + 'px, ' + echo.y + 'px) translate(-50%, -50%) scale(' + echo.groesse + ')';
+      echo.el.classList.toggle('is-sichtbar', schnur > .1 && imFenster && !aufNummer);
+      davor = echo;
+    });
+    if (strahl) lichtstrahl();
     requestAnimationFrame(bild);
   }
   requestAnimationFrame(bild);
