@@ -3,48 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Gewählte Sprache sofort setzen, damit nichts kurz auf Deutsch aufblitzt -->
+  <script>try { if (localStorage.getItem("sprache") === "en") document.documentElement.lang = "en"; } catch (e) {}</script>
   <title>Nachklang – Fiona Soland</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=30">
+  <link rel="stylesheet" href="css/style.css?v=46">
 </head>
-<body class="page-project" data-cursor="Nachklang">
+<body class="page-project page-nachklang" data-cursor="Nachklang">
   <!-- Kopfzeile (auf allen Projektseiten gleich) -->
   <header class="site-header">
-    <a href="#">about</a>        <!-- about-Seite folgt -->
-    <a href="index.html">projects</a>
+    <a href="index.html"><span lang="de">projekte</span><span lang="en">projects</span></a>
+    <!-- Sprachwahl: Texte stehen doppelt im HTML (lang="de" / lang="en"), gesteuert in js/main.js -->
+    <div class="sprachwahl" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="en" aria-pressed="false">en</button><span aria-hidden="true">/</span><button type="button" data-sprache="de" aria-pressed="true">de</button></div>
+    <a href="#"><span lang="de">über</span><span lang="en">about</span></a>        <!-- about-Seite folgt -->
   </header>
 
   <!-- Nummern-Navigation rechts (auf allen Seiten gleich) -->
   <nav class="num-nav" aria-label="Projekte">
-    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" aria-label="der LND Kassenzettel">01</a>
+    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" data-titel-en="The LND Receipt" aria-label="der LND Kassenzettel">01</a>
     <a href="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Chum au mit!">02</a>
-    <a href="nachklang.html" aria-current="page" data-titel="Nachklang" aria-label="Nachklang">03</a>
+    <a href="nachklang.html" aria-current="page" data-titel="Nachklang" data-titel-en="Afterglow" aria-label="Nachklang">03</a>
     <a href="moins-de-7.html" data-titel="Moins de 7`" aria-label="Moins de 7`">04</a>
     <a href="font-blocker.html" data-titel="Font: Blocker" aria-label="Font: Blocker">05</a>
-    <a href="schriftfamilie.html" data-titel="Schriftfamilie" aria-label="Schriftfamilie">06</a>
+    <a href="schriftfamilie.html" data-titel="Schriftfamilie" data-titel-en="Typeface Family" aria-label="Schriftfamilie">06</a>
     <a href="corporate-design.html" data-titel="Corporate Design" aria-label="Corporate Design">07</a>
-    <a href="japanmesser.html" data-titel="das Japanmesser" aria-label="das Japanmesser">08</a>
-    <span class="is-empty">09</span>   <!-- Seite folgt -->
+    <a href="illustration.html" data-titel="Illustration" aria-label="Illustration">08</a>
+    <a href="bilderarchiv.html" data-titel="Bilderarchiv" data-titel-en="Image Archive" aria-label="Bilderarchiv">09</a>
     <span class="is-empty">10</span>   <!-- Seite folgt -->
-    <span class="is-empty">11</span>   <!-- Seite folgt -->
-    <span class="is-empty">12</span>   <!-- Seite folgt -->
   </nav>
 
   <main class="project">
     <!-- Einleitung -->
     <section class="intro" style="--intro-gap:60;">
-      <h1 class="intro__title">Nachklang</h1>
-      <p class="intro__sub">visuelle Darstellung des Klanges</p>
-      <div class="intro__lead">
+      <h1 class="intro__title"><span lang="de">Nachklang</span><span lang="en">Afterglow</span></h1>
+      <div class="intro__lead" lang="de">
         <p>Können wir Musik sehen? Welche Typografie und Bewegungen braucht es, um sie auf eine gewisse Weise darzustellen? Mit diesen Fragen entstand meine Animation für die Master-Abschlusskonzerte der Hochschule Luzern Musik. Aufeinanderfolgende Klänge fliessen durch das Bild, so wie ein Klang durch unsere Ohren fliesst. Er hinterlässt dabei einen Nachklang, während der nächste schon folgt. Es gibt keine stille Sekunde. Zum Schluss fallen alle Klänge zusammen und beenden diese kurze stumme Komposition.</p>
       </div>
-      <p class="intro__meta intro__meta--din" style="--meta-gap:20;"><span>Animation, Plakat</span><span>2026</span></p>
+      <div class="intro__lead" lang="en">
+        <p>Can we see music? What kind of typography and movement are needed to represent it in a particular way? These questions gave rise to my animation for the master’s degree final concerts at the Lucerne School of Music. Successive sounds flow through the frame, much like sound flows through our ears, leaving behind an echo even as the next sound arrives. There is not a single silent second. In the end, all the sounds converge, bringing this brief, silent composition to a close.</p>
+      </div>
+      <p class="intro__meta"><span><span lang="de">animation, plakat</span><span lang="en">animation, poster</span></span><span>2026</span></p>
     </section>
 
     <!-- Bilder: alle Masse in Figma-Pixeln (--w = Breite, --h = Höhe) -->
-    <section class="stack" style="--mt:87;">
+    <section class="stack" style="--mt:186;">
       <figure class="tile" style="--w:750; --h:1055;"><video class="lazy-video" muted loop playsinline preload="none" poster="videos/nachklang/01-poster.webp" data-src="videos/nachklang/01.mp4" aria-label="Nachklang – Animation"></video></figure>
       <div class="stack__row" style="--gap:60;">
         <figure class="tile" style="--w:520; --h:727;"><img src="img/nachklang/01.webp" width="842" height="1177" alt="Nachklang – Bild 1" loading="lazy" decoding="async"></figure>
@@ -58,7 +62,7 @@
     </section>
 
     <!-- Weisser Bereich (Prozess) -->
-    <section class="stack gallery--light" style="--before:120; --pt:0; --pb:118;">
+    <section class="stack gallery--light" style="--before:120; --pt:0; --pb:121;">
       <h2 class="process-title">Process</h2>
       <figure class="tile" style="--w:633.24; --h:787;"><video class="lazy-video" muted loop playsinline preload="none" poster="videos/nachklang/09-poster.webp" data-src="videos/nachklang/09.mp4" aria-label="Nachklang – Animation"></video></figure>
       <figure class="tile" style="--w:633.24; --h:787;"><video class="lazy-video" muted loop playsinline preload="none" poster="videos/nachklang/10-poster.webp" data-src="videos/nachklang/10.mp4" aria-label="Nachklang – Animation"></video></figure>
@@ -69,6 +73,6 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=30"></script>
+  <script src="js/main.js?v=46"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
 }
 
 :root {
-  --u: calc(min(100vw, 1728px) / 1728);
+  --u: calc(100vw / 1728);      /* ohne Obergrenze: füllt auch grosse Bildschirme */
   --black: #000;
   --white: #fff;
   --accent: #40ff00;            /* Hervorhebung: aktuelle Seite in der Nummern-Navigation */
@@ -41,8 +41,8 @@
   --wuerfel-rahmen: #00000033;
   --wuerfel-leer: #171717;                      /* Grund hinter dem freigestellten PNG */
   /* 6-Spalten-Raster aus Figma, in dem die Würfel stehen */
-  --raster-spaltenbreite: 12.316vw;
-  --raster-spaltenabstand: 2.944vw;
+  --raster-spaltenbreite: calc(241.33 * var(--u));   /* Rand links und rechts: 20 */
+  --raster-spaltenabstand: calc(48 * var(--u));
   --raster-breite: calc(6 * var(--raster-spaltenbreite) + 5 * var(--raster-spaltenabstand));
 }
 
@@ -80,7 +80,7 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
   grid-template-columns: 1fr auto 1fr;
   align-items: baseline;
   column-gap: calc(20 * var(--u));
-  padding: calc(20 * var(--u)) max(calc(20 * var(--u)), calc((100vw - 1728px) / 2 + 20px));
+  padding: calc(20 * var(--u));
   background: var(--black);
   font-size: max(calc(22 * var(--u)), 13px);
   line-height: 1.25;
@@ -96,16 +96,39 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
 .site-header a:hover,
 .num-nav a:hover { opacity: .55; }
 
+/* ---------- Sprachwahl en / de (Mitte der Kopfzeile) ----------
+   Gleiche Schrift und Grösse wie about / projects.
+   Wie bei den Nummern: die gewählte Sprache ist grün, die andere weiss. */
+.sprachwahl {
+  grid-column: 2;
+  display: flex;
+  gap: .25em;
+}
+.sprachwahl button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.sprachwahl button[aria-pressed="true"] { color: var(--accent); }
+.sprachwahl button:hover { opacity: .55; }
+
+/* Alle Texte stehen zweimal im HTML: mit lang="de" und lang="en".
+   Sichtbar ist nur die Sprache, die oben in <html lang="…"> steht. */
+html[lang="de"] body [lang="en"],
+html[lang="en"] body [lang="de"] { display: none; }
+
 /* ---------- Nummern-Navigation rechts (fixiert) ---------- */
 .num-nav {
   position: fixed;
   z-index: 50;
   top: calc(206 * var(--u));
-  right: max(calc(20 * var(--u)), calc((100vw - 1728px) / 2 + 20px));
+  right: calc(20 * var(--u));
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: calc(25 * var(--u));
+  gap: calc(27.3 * var(--u));   /* Figma: alle 49.3 px eine Nummer (22 px Schrift + 27.3 px) */
   font-family: var(--font-square);
   font-size: max(calc(22 * var(--u)), 12px);
   line-height: 1;
@@ -114,7 +137,17 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
 /* Aktuelle Seite: Jede Projektseite hat bei ihrer eigenen Nummer
    aria-current="page" im HTML. Diese Nummer wird grün. */
 .num-nav [aria-current="page"] { color: var(--accent); }
-.num-nav .is-empty { opacity: .35; cursor: default; }   /* noch keine Seite */
+/* Über dem weissen Bereich würde "difference" das Grün lila machen.
+   Dort bekommt die Nummer die Gegenfarbe (#bf00ff), die durch
+   "difference" auf Weiss wieder genau Grün ergibt. js/main.js setzt den
+   Verlauf so, dass der Wechsel genau an der Kante des weissen Bereichs liegt. */
+.num-nav [aria-current="page"].ueber-hell {
+  color: transparent;
+  background: var(--nummer-verlauf);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.num-nav .is-empty { cursor: default; }   /* noch keine Seite */
 
 /* ==========================================================
    HAUPTSEITE mit den Würfeln
@@ -147,7 +180,7 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
   display: grid;
   min-width: 0;
   grid-column: span 3;
-  aspect-ratio: 1;
+  height: min(calc(820 * var(--u)), calc(100vh - 2rem));   /* nie höher als das Fenster */
   place-items: center;
   perspective: 60rem;
   transition: transform .35s ease-out;
@@ -257,15 +290,28 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
 .mini-wuerfel__seite--links  { background: rgb(0 220 90);    transform: rotateY(-90deg) translateZ(calc(var(--mini) / 2)); } /* grün */
 .mini-wuerfel__seite--oben   { background: rgb(255 140 0);   transform: rotateX(90deg) translateZ(calc(var(--mini) / 2)); }  /* orange */
 .mini-wuerfel__seite--unten  { background: rgb(255 30 30);   transform: rotateX(-90deg) translateZ(calc(var(--mini) / 2)); } /* rot */
-/* Auf den Projektseiten: nur Schwarz, Gelb und Rot.
+/* Auf den Projektseiten: drei Farben pro Seite.
    Gegenüberliegende Seiten haben dieselbe Farbe, so sieht man
-   beim Drehen immer alle drei Farben. */
+   beim Drehen immer alle drei Farben.
+   Standard (z. B. Chum au mit!): Schwarz, Gelb, Rot.
+   Eigene Farben pro Projekt: Klasse am <body>, siehe unten. */
+.page-project {
+  --mini-1: rgb(0 0 0);
+  --mini-2: rgb(255 230 0);
+  --mini-3: rgb(255 30 30);
+}
+.page-lnd            { --mini-1: #b3b3b3; --mini-2: #fff;    --mini-3: #000; }    /* 01 London */
+.page-nachklang      { --mini-1: #b3b3b3; --mini-2: #000;    --mini-3: #fff; }    /* 03 Nachklang */
+.page-moins          { --mini-1: #97c765; --mini-2: #fff;    --mini-3: #000; }    /* 04 Moins de 7` */
+.page-blocker        { --mini-1: #970017; --mini-2: #000;    --mini-3: #fff; }    /* 05 Font: Blocker */
+.page-schriftfamilie { --mini-1: #000;    --mini-2: #f30004; --mini-3: #fff; }    /* 06 Schriftfamilie */
+.page-corporate      { --mini-1: #000;    --mini-2: #fff;    --mini-3: #69b76a; } /* 07 Corporate Design */
 .page-project .mini-wuerfel__seite--vorn,
-.page-project .mini-wuerfel__seite--hinten { background: rgb(0 0 0); }
+.page-project .mini-wuerfel__seite--hinten { background: var(--mini-1); }
 .page-project .mini-wuerfel__seite--rechts,
-.page-project .mini-wuerfel__seite--links  { background: rgb(255 230 0); }
+.page-project .mini-wuerfel__seite--links  { background: var(--mini-2); }
 .page-project .mini-wuerfel__seite--oben,
-.page-project .mini-wuerfel__seite--unten  { background: rgb(255 30 30); }
+.page-project .mini-wuerfel__seite--unten  { background: var(--mini-3); }
 /* Titel-Pille über dem Bereich mit weissem Hintergrund: schwarz, 30 % */
 .cursor-titel.auf-hell { background: rgb(0 0 0 / .3); }
 @media (prefers-reduced-motion: reduce) {
@@ -355,9 +401,9 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
    (Frame-Breite 1728 px). calc(… * var(--u)) rechnet sie auf die
    Fensterbreite um.
    ========================================================== */
-.project { max-width: 1728px; margin: 0 auto; overflow-x: clip; }
+.project { overflow-x: clip; }
 
-/* Einleitung oben links: Titel, Untertitel, Text, Angaben */
+/* Einleitung oben links: Titel, Text, Angaben */
 .intro {
   display: flex;
   flex-direction: column;
@@ -371,7 +417,6 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
   font-size: max(calc(45 * var(--u)), 26px);
   line-height: 1.25;
 }
-.intro__sub,
 .intro__lead {
   margin: 0;
   font-family: var(--font-square);
@@ -379,15 +424,17 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
   line-height: 1.22;
 }
 .intro__lead p { margin: 0; }
+/* Kleine Angaben: zwei Spalten, die zweite beginnt bei 207 (wie im Prototyp) */
 .intro__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--meta-gap, 20) * var(--u));
+  display: grid;
+  grid-template-columns: minmax(calc(187 * var(--u)), max-content) auto;
+  justify-content: start;
+  gap: calc(5 * var(--u)) calc(20 * var(--u));
   margin: calc((var(--meta-before, var(--intro-gap, 50)) - var(--intro-gap, 50)) * var(--u)) 0 0;
+  font-family: var(--font-din);
   font-size: max(calc(22 * var(--u)), 12px);
   line-height: 1.2;
 }
-.intro__meta--din { font-family: var(--font-din); }
 
 /* Bilder-Spalte: alles mittig untereinander, 120 px Abstand (Figma: Auto Layout) */
 .stack {
@@ -432,6 +479,8 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
   width: var(--iw);
   height: var(--ih);
 }
+/* Bild mit feinem schwarzem Rahmen (Figma: Kontur 0.5 px) */
+.tile--rand { border: .5px solid var(--black); }
 /* Farbige Fläche (Chum au mit!: rote Felder) */
 .tile--box { background: var(--bg); }
 .tile__text {
@@ -463,7 +512,7 @@ body.is-leaving .site-header__title { animation: fade-out var(--fade) ease-out f
 /* Kleine Bildschirme: Text darf über die volle Breite laufen */
 @media (max-width: 700px) {
   .intro { max-width: none; padding-right: 20px; padding-top: 80px; gap: 20px; }
-  .intro__meta { margin-top: 0; gap: 16px; }
+  .intro__meta { margin-top: 0; gap: 4px 16px; }
   .stack { margin-top: 48px; }
   .num-nav { display: none; }
 }

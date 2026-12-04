@@ -3,50 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Gewählte Sprache sofort setzen, damit nichts kurz auf Deutsch aufblitzt -->
+  <script>try { if (localStorage.getItem("sprache") === "en") document.documentElement.lang = "en"; } catch (e) {}</script>
   <title>Chum au mit! – Fiona Soland</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=30">
+  <link rel="stylesheet" href="css/style.css?v=46">
 </head>
 <body class="page-project" data-cursor="Chum au mit!">
   <!-- Kopfzeile (auf allen Projektseiten gleich) -->
   <header class="site-header">
-    <a href="#">about</a>        <!-- about-Seite folgt -->
-    <a href="index.html">projects</a>
+    <a href="index.html"><span lang="de">projekte</span><span lang="en">projects</span></a>
+    <!-- Sprachwahl: Texte stehen doppelt im HTML (lang="de" / lang="en"), gesteuert in js/main.js -->
+    <div class="sprachwahl" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="en" aria-pressed="false">en</button><span aria-hidden="true">/</span><button type="button" data-sprache="de" aria-pressed="true">de</button></div>
+    <a href="#"><span lang="de">über</span><span lang="en">about</span></a>        <!-- about-Seite folgt -->
   </header>
 
   <!-- Nummern-Navigation rechts (auf allen Seiten gleich) -->
   <nav class="num-nav" aria-label="Projekte">
-    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" aria-label="der LND Kassenzettel">01</a>
+    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" data-titel-en="The LND Receipt" aria-label="der LND Kassenzettel">01</a>
     <a href="chum-au-mit.html" aria-current="page" data-titel="Chum au mit!" aria-label="Chum au mit!">02</a>
-    <a href="nachklang.html" data-titel="Nachklang" aria-label="Nachklang">03</a>
+    <a href="nachklang.html" data-titel="Nachklang" data-titel-en="Afterglow" aria-label="Nachklang">03</a>
     <a href="moins-de-7.html" data-titel="Moins de 7`" aria-label="Moins de 7`">04</a>
     <a href="font-blocker.html" data-titel="Font: Blocker" aria-label="Font: Blocker">05</a>
-    <a href="schriftfamilie.html" data-titel="Schriftfamilie" aria-label="Schriftfamilie">06</a>
+    <a href="schriftfamilie.html" data-titel="Schriftfamilie" data-titel-en="Typeface Family" aria-label="Schriftfamilie">06</a>
     <a href="corporate-design.html" data-titel="Corporate Design" aria-label="Corporate Design">07</a>
-    <a href="japanmesser.html" data-titel="das Japanmesser" aria-label="das Japanmesser">08</a>
-    <span class="is-empty">09</span>   <!-- Seite folgt -->
+    <a href="illustration.html" data-titel="Illustration" aria-label="Illustration">08</a>
+    <a href="bilderarchiv.html" data-titel="Bilderarchiv" data-titel-en="Image Archive" aria-label="Bilderarchiv">09</a>
     <span class="is-empty">10</span>   <!-- Seite folgt -->
-    <span class="is-empty">11</span>   <!-- Seite folgt -->
-    <span class="is-empty">12</span>   <!-- Seite folgt -->
   </nav>
 
   <main class="project">
     <!-- Einleitung -->
     <section class="intro" style="--intro-gap:60;">
       <h1 class="intro__title">Chum au mit!</h1>
-      <p class="intro__sub">Veränderung braucht Protest</p>
-      <div class="intro__lead">
+      <div class="intro__lead" lang="de">
         <p>Veränderung braucht Protest. Ich lebe in der Schweiz, in einer Demokratie und habe das Recht, auf die Strasse zu gehen und meine Meinung laut zu äussern. Mit dem Plakat möchte ich andere dazu ermutigen, dieses Recht zu nutzen und laut, aktiv und solidarisch zu sein. Das alles braucht Mut.  Dieser wird typografisch in meinem Slogan «Chum au mit» gezeigt. Zusammen ist man mutiger. Mit meinem Plakat lade ich die Betrachtenden dazu ein, gemeinsam für Gerechtigkeit einzustehen. Dieses Plakat wird in der ganzen Schweiz ausgestellt werden.</p>
       </div>
-      <p class="intro__meta" style="--meta-gap:60;"><span>Plakat, Animation, Fotografie</span><span>2026</span></p>
+      <div class="intro__lead" lang="en">
+        <p>Change requires protest. I live in Switzerland, a democracy, and I have the right to take to the streets and voice my opinion loudly. With this poster, I want to encourage others to exercise that right to be vocal, active, and show solidarity. All of this takes courage. This is reflected typographically in my slogan, “Chum au mit” (“Come along, too”). We are braver when we are together. Through my poster, I invite viewers to join in and stand up for justice.</p>
+      </div>
+      <p class="intro__meta"><span><span lang="de">plakat, animation</span><span lang="en">poster, animation</span></span><span>2026</span></p>
     </section>
 
     <!-- Bilder: alle Masse in Figma-Pixeln (--w = Breite, --h = Höhe) -->
-    <section class="stack" style="--mt:83;">
-      <figure class="tile" style="--w:1426; --h:968;"><img src="img/chum-au-mit/01.webp" width="1956" height="1328" alt="Chum au mit! – Bild 1" loading="lazy" decoding="async"></figure>
-      <figure class="tile" style="--w:818; --h:955;"><img src="img/chum-au-mit/02.webp" width="1500" height="1751" alt="Chum au mit! – Bild 2" loading="lazy" decoding="async"></figure>
+    <section class="stack" style="--mt:182;">
+      <figure class="tile" style="--w:818; --h:1156;"><img src="img/chum-au-mit/01.webp" width="1415" height="2000" alt="Chum au mit! – Bild 1" loading="lazy" decoding="async"></figure>
       <figure class="tile" style="--w:524; --h:945;"><video class="lazy-video" muted loop playsinline preload="none" poster="videos/chum-au-mit/02-poster.webp" data-src="videos/chum-au-mit/02.mp4" aria-label="Chum au mit! – Animation"></video></figure>
       <figure class="tile" style="--w:1432; --h:1001;"><img src="img/chum-au-mit/03.webp" width="1823" height="1274" alt="Chum au mit! – Bild 3" loading="lazy" decoding="async"></figure>
       <figure class="tile" style="--w:1448; --h:920;"><img src="img/chum-au-mit/04.webp" width="1823" height="1158" alt="Chum au mit! – Bild 4" loading="lazy" decoding="async"></figure>
@@ -55,15 +58,15 @@
     </section>
 
     <!-- Weisser Bereich (Prozess) -->
-    <section class="stack gallery--light" style="--before:130; --pt:0; --pb:181.68;">
+    <section class="stack gallery--light" style="--before:130; --pt:0; --pb:121;">
       <h2 class="process-title">Process</h2>
       <figure class="tile" style="--w:1100; --h:908.32;"><img src="img/chum-au-mit/07.webp" width="1683" height="1390" alt="Chum au mit! – Bild 7" loading="lazy" decoding="async"></figure>
       <figure class="tile" style="--w:1100; --h:199;"><img src="img/chum-au-mit/08.webp" width="1722" height="312" alt="Chum au mit! – Bild 8" loading="lazy" decoding="async"></figure>
       <figure class="tile" style="--w:1426; --h:514;"><img src="img/chum-au-mit/09.webp" width="1038" height="374" alt="Chum au mit! – Bild 9" loading="lazy" decoding="async"></figure>
       <figure class="tile" style="--w:1130; --h:1616;"><img src="img/chum-au-mit/10.webp" width="1385" height="1981" alt="Chum au mit! – Bild 10" loading="lazy" decoding="async"></figure>
       <div class="stack__row" style="--gap:120;">
-        <figure class="tile tile--box" style="--w:496; --h:731; --bg:#e71515;" aria-hidden="true"><span class="tile__text" style="--tx:159; --ty:210;">solidarität</span></figure>
-        <figure class="tile tile--box" style="--w:514; --h:731; --bg:#ff0303;" aria-hidden="true"></figure>
+        <figure class="tile" style="--w:496; --h:731;"><img src="img/chum-au-mit/solidaritaet-1.webp" width="992" height="1462" alt="Chum au mit! – Solidarität, Collage 1" loading="lazy" decoding="async"></figure>
+        <figure class="tile" style="--w:514; --h:731;"><img src="img/chum-au-mit/solidaritaet-2.webp" width="1028" height="1462" alt="Chum au mit! – Solidarität, Collage 2" loading="lazy" decoding="async"></figure>
       </div>
       <div class="stack__row" style="--gap:120;">
         <figure class="tile" style="--w:496; --h:731;"><img src="img/chum-au-mit/11.webp" width="992" height="1462" alt="Chum au mit! – Bild 11" loading="lazy" decoding="async"></figure>
@@ -73,6 +76,6 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=30"></script>
+  <script src="js/main.js?v=46"></script>
 </body>
 </html>

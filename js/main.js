@@ -40,6 +40,37 @@ function seiteWechseln(href) {
 
 
 /* ==========================================================
+   Sprachwahl en / de
+   Klick auf "en" oder "de" setzt <html lang="…">. Das CSS zeigt dann
+   nur die Texte mit dieser Sprache. Die Wahl wird gespeichert
+   (localStorage) und gilt so auch auf den anderen Seiten.
+   ========================================================== */
+function istEnglisch() {
+  return document.documentElement.lang === 'en';
+}
+
+(function () {
+  var knoepfe = document.querySelectorAll('.sprachwahl button');
+
+  function sprache(code) {
+    document.documentElement.lang = code;
+    knoepfe.forEach(function (k) {
+      k.setAttribute('aria-pressed', k.dataset.sprache === code ? 'true' : 'false');
+    });
+  }
+
+  sprache(istEnglisch() ? 'en' : 'de');   // Zustand aus dem <head> übernehmen
+
+  knoepfe.forEach(function (k) {
+    k.addEventListener('click', function () {
+      sprache(k.dataset.sprache);
+      try { localStorage.setItem('sprache', k.dataset.sprache); } catch (e) {}
+    });
+  });
+})();
+
+
+/* ==========================================================
    Würfel auf der Startseite
    Mit der Maus (oder dem Finger) ziehen = Würfel drehen.
    Kurz klicken, ohne zu ziehen = Projektseite öffnen.
@@ -197,7 +228,8 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
       .some(function (el) { return el.closest('.gallery--light'); });
     pille.classList.toggle('auf-hell', aufHell);
     aufNummer = !!nummer;
-    if (nummer && pille.textContent !== nummer.dataset.titel) pille.textContent = nummer.dataset.titel;
+    var titel = nummer && ((istEnglisch() && nummer.dataset.titelEn) || nummer.dataset.titel);
+    if (titel && pille.textContent !== titel) pille.textContent = titel;
     pille.style.transform =
       'translate(' + maus.x + 'px, ' + maus.y + 'px) translate(-100%, -50%)';
     sichtbarkeit();
@@ -224,6 +256,54 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
     requestAnimationFrame(bild);
   }
   requestAnimationFrame(bild);
+})();
+
+
+/* ==========================================================
+   Aktuelle Nummer bleibt grün, auch über dem weissen Bereich
+   Die Nummern-Navigation nutzt "difference" (weiss auf Schwarz,
+   schwarz auf Weiss). Damit die grüne Nummer auf Weiss nicht lila
+   wird, färbt sie ein Verlauf dort in der Gegenfarbe ein.
+   ========================================================== */
+(function () {
+  var nummer = document.querySelector('.num-nav [aria-current="page"]');
+  var hell = document.querySelectorAll('.gallery--light');
+  if (!nummer || !hell.length) return;
+
+  var GRUEN = '#40ff00';
+  var GEGENFARBE = '#bf00ff';   // 255 minus Grün: ergibt auf Weiss wieder Grün
+  var geplant = false;
+
+  function aktualisieren() {
+    geplant = false;
+    var n = nummer.getBoundingClientRect();
+    var stopps = [];
+    hell.forEach(function (bereich) {
+      var b = bereich.getBoundingClientRect();
+      var oben = Math.max(0, Math.min(n.height, b.top - n.top));
+      var unten = Math.max(0, Math.min(n.height, b.bottom - n.top));
+      if (unten > oben) stopps.push([oben, unten]);
+    });
+    if (!stopps.length) {
+      nummer.classList.remove('ueber-hell');
+      return;
+    }
+    var teile = [], pos = 0;
+    stopps.forEach(function (s) {
+      teile.push(GRUEN + ' ' + pos + 'px ' + s[0] + 'px', GEGENFARBE + ' ' + s[0] + 'px ' + s[1] + 'px');
+      pos = s[1];
+    });
+    teile.push(GRUEN + ' ' + pos + 'px');
+    nummer.style.setProperty('--nummer-verlauf', 'linear-gradient(to bottom, ' + teile.join(', ') + ')');
+    nummer.classList.add('ueber-hell');
+  }
+
+  function planen() {
+    if (!geplant) { geplant = true; requestAnimationFrame(aktualisieren); }
+  }
+  window.addEventListener('scroll', planen, { passive: true });
+  window.addEventListener('resize', planen);
+  aktualisieren();
 })();
 
 

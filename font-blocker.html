@@ -3,49 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Gewählte Sprache sofort setzen, damit nichts kurz auf Deutsch aufblitzt -->
+  <script>try { if (localStorage.getItem("sprache") === "en") document.documentElement.lang = "en"; } catch (e) {}</script>
   <title>Font: Blocker – Fiona Soland</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=30">
+  <link rel="stylesheet" href="css/style.css?v=46">
 </head>
-<body class="page-project" data-cursor="Font: Blocker">
+<body class="page-project page-blocker" data-cursor="Font: Blocker">
   <!-- Kopfzeile (auf allen Projektseiten gleich) -->
   <header class="site-header">
-    <a href="#">about</a>        <!-- about-Seite folgt -->
-    <a href="index.html">projects</a>
+    <a href="index.html"><span lang="de">projekte</span><span lang="en">projects</span></a>
+    <!-- Sprachwahl: Texte stehen doppelt im HTML (lang="de" / lang="en"), gesteuert in js/main.js -->
+    <div class="sprachwahl" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="en" aria-pressed="false">en</button><span aria-hidden="true">/</span><button type="button" data-sprache="de" aria-pressed="true">de</button></div>
+    <a href="#"><span lang="de">über</span><span lang="en">about</span></a>        <!-- about-Seite folgt -->
   </header>
 
   <!-- Nummern-Navigation rechts (auf allen Seiten gleich) -->
   <nav class="num-nav" aria-label="Projekte">
-    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" aria-label="der LND Kassenzettel">01</a>
+    <a href="lnd-kassenzettel.html" data-titel="der LND Kassenzettel" data-titel-en="The LND Receipt" aria-label="der LND Kassenzettel">01</a>
     <a href="chum-au-mit.html" data-titel="Chum au mit!" aria-label="Chum au mit!">02</a>
-    <a href="nachklang.html" data-titel="Nachklang" aria-label="Nachklang">03</a>
+    <a href="nachklang.html" data-titel="Nachklang" data-titel-en="Afterglow" aria-label="Nachklang">03</a>
     <a href="moins-de-7.html" data-titel="Moins de 7`" aria-label="Moins de 7`">04</a>
     <a href="font-blocker.html" aria-current="page" data-titel="Font: Blocker" aria-label="Font: Blocker">05</a>
-    <a href="schriftfamilie.html" data-titel="Schriftfamilie" aria-label="Schriftfamilie">06</a>
+    <a href="schriftfamilie.html" data-titel="Schriftfamilie" data-titel-en="Typeface Family" aria-label="Schriftfamilie">06</a>
     <a href="corporate-design.html" data-titel="Corporate Design" aria-label="Corporate Design">07</a>
-    <a href="japanmesser.html" data-titel="das Japanmesser" aria-label="das Japanmesser">08</a>
-    <span class="is-empty">09</span>   <!-- Seite folgt -->
+    <a href="illustration.html" data-titel="Illustration" aria-label="Illustration">08</a>
+    <a href="bilderarchiv.html" data-titel="Bilderarchiv" data-titel-en="Image Archive" aria-label="Bilderarchiv">09</a>
     <span class="is-empty">10</span>   <!-- Seite folgt -->
-    <span class="is-empty">11</span>   <!-- Seite folgt -->
-    <span class="is-empty">12</span>   <!-- Seite folgt -->
   </nav>
 
   <main class="project">
     <!-- Einleitung -->
     <section class="intro" style="--intro-gap:40; --meta-before:50;">
       <h1 class="intro__title">Font: Blocker</h1>
-      <div class="intro__lead">
+      <div class="intro__lead" lang="de">
         <p>Wer hätte gedacht, dass man aus einer technischen Illustration eines Motherboards einen ganz neuen Font gestalten kann? Durch eine ausführliche Bestandesaufnahme des Boards, konnten abstrakte Formen herausgelöst werden, die anschliessend als Grundlage und Herleitung der finalen Schrift dienten. So entstand «Blocker». Eine schwere, laute und eckige Serifenschrift.</p>
       </div>
-      <p class="intro__meta" style="--meta-gap:40;"><span>Fontdesign, Tech. Illustration</span><span>2024</span></p>
+      <div class="intro__lead" lang="en">
+        <p>Who would have thought that a technical illustration of a motherboard could be used to create an entirely new font? By conducting a detailed survey of the board, abstract shapes were extracted, which then served as the foundation and inspiration for the final typeface. The result is “Blocker”. A heavy, bold, and angular serif font.</p>
+      </div>
+      <p class="intro__meta"><span>fontdesign, tech. illustration</span><span>2024</span></p>
     </section>
 
     <!-- Bilder: alle Masse in Figma-Pixeln (--w = Breite, --h = Höhe) -->
     <section class="stack" style="--mt:92;">
       <figure class="tile" style="--w:1270; --h:1038;"><img src="img/font-blocker/01.webp" width="1956" height="1599" alt="Font: Blocker – Bild 1" loading="lazy" decoding="async"></figure>
-      <figure class="tile" style="--w:659; --h:1032;"><img src="img/font-blocker/02.webp" width="1016" height="1591" alt="Font: Blocker – Bild 2" loading="lazy" decoding="async"></figure>
+      <figure class="tile" style="--w:595; --h:1032;"><img src="img/font-blocker/02.webp" width="1190" height="2064" alt="Font: Blocker – Bild 2" loading="lazy" decoding="async"></figure>
       <figure class="tile" style="--w:1438; --h:1125;"><img src="img/font-blocker/03.webp" width="1528" height="1195" alt="Font: Blocker – Bild 3" loading="lazy" decoding="async"></figure>
       <figure class="tile" style="--w:1248; --h:1688;"><img src="img/font-blocker/04.webp" width="1408" height="1904" alt="Font: Blocker – Bild 4" loading="lazy" decoding="async"></figure>
     </section>
@@ -60,6 +65,6 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=30"></script>
+  <script src="js/main.js?v=46"></script>
 </body>
 </html>

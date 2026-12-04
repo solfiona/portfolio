@@ -13,7 +13,8 @@ moins-de-7.html         04
 font-blocker.html       05
 schriftfamilie.html     06
 corporate-design.html   07
-japanmesser.html        08
+illustration.html       08
+bilderarchiv.html       09
 css/style.css           alle Gestaltung
 js/main.js              Überblenden beim Seitenwechsel, Würfel, Maus, Videos
 img/<projekt>/          Bilder der Projektseiten (WebP, schon richtig zugeschnitten)
@@ -35,14 +36,14 @@ Ein Bild sieht so aus:
 
 Videos laden erst, wenn man in ihre Nähe scrollt (`data-src` statt `src`).
 
-## Neue Projektseite hinzufügen (z. B. 09)
-1. Eine bestehende Seite kopieren, z. B. `japanmesser.html` → `illustration.html`.
+## Neue Projektseite hinzufügen (z. B. 10)
+1. Eine bestehende Seite kopieren, z. B. `illustration.html` → `neues-projekt.html`.
 2. Darin ändern: `<title>`, `<h1 class="intro__title">`, die Texte in `intro__sub`,
    `intro__lead` und `intro__meta`.
 3. Bilder in `img/<projekt>/` legen und die `<figure class="tile">`-Zeilen anpassen.
 4. In **allen** HTML-Dateien in der `num-nav` die Zeile
-   `<span class="is-empty">09</span>` ersetzen durch
-   `<a href="illustration.html" data-titel="Illustration" aria-label="Illustration">09</a>`.
+   `<span class="is-empty">10</span>` ersetzen durch
+   `<a href="neues-projekt.html" data-titel="Neues Projekt" aria-label="Neues Projekt">10</a>`.
 5. Auf der neuen Seite bei diesem Link `aria-current="page"` ergänzen (Nummer wird grün).
 
 ## Würfel auf der Hauptseite
@@ -54,5 +55,5 @@ In `index.html` ist jeder Würfel ein `<div class="wuerfel" data-projektseite=".
 
 ## Noch offen
 - «about»-Seite (Link zeigt noch auf `#`)
-- Projekte 09–12
+- Projekt 10
 - Animationen/Videos sind als Standbild eingebaut (z. B. Chum au mit, Nachklang). Für ein Video: `<img ...>` ersetzen durch `<video src="img/datei.mp4" autoplay muted loop playsinline></video>`.
