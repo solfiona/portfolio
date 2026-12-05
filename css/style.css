@@ -267,6 +267,22 @@ html[lang="en"] body [lang="de"] { display: none; }
     wuerfel-kippen var(--runde) ease-in-out calc(var(--runde) / 12) infinite;
 }
 
+/* Würfel 1 dreht so schnell, dass alles verschwimmt (js/main.js).
+   Der echte Würfel ist dann unsichtbar, reagiert aber weiter auf die Maus. */
+.wuerfel-szene { position: relative; }
+.wuerfel-tempo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(2.3 * var(--wuerfel-groesse));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ist-schnell .wuerfel-tempo { visibility: visible; }
+.ist-schnell .wuerfel__seite { opacity: 0; }
+
 .wuerfel:focus-visible {
   outline: 2px solid var(--white);
   outline-offset: 0.5rem;
