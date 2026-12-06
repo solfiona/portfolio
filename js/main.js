@@ -363,29 +363,6 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
     sichtbarkeit();
   });
 
-  // 01 London: Jedes Mal, wenn eine silberne Seite (vorn/hinten) auftaucht,
-  // schiesst ein feiner Lichtstrahl in ihre Richtung und verliert sich in der Ferne.
-  var strahl = document.body.classList.contains('page-lnd') &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches && element('cursor-strahl');
-  var mini = punkt.firstChild;
-  var silberSeite = 0;            // 1 = vorn, -1 = hinten, 0 = keine gut sichtbar
-  function lichtstrahl() {
-    strahl.style.transform = 'translate(' + p.x + 'px, ' + p.y + 'px)';
-    var m = new DOMMatrix(getComputedStyle(mini).transform);   // m31–m33: wohin die Vorderseite zeigt
-    var seite = Math.abs(m.m33) > .35 ? Math.sign(m.m33) : 0;
-    if (seite === silberSeite) return;
-    silberSeite = seite;
-    if (!seite || !imFenster || aufNummer) return;
-    var dreh = 'rotate(' + Math.atan2(m.m32 * seite, m.m31 * seite) + 'rad) ';
-    var licht = document.createElement('span');
-    strahl.appendChild(licht);
-    licht.animate([
-      { transform: dreh + 'scaleX(0)',   opacity: 0 },
-      { transform: dreh + 'scaleX(.55)', opacity: 1, offset: .2 },
-      { transform: dreh + 'scaleX(1)',   opacity: 0 }
-    ], { duration: 1300, easing: 'cubic-bezier(.2, .7, .3, 1)' }).onfinish = function () { licht.remove(); };
-  }
-
   // Bewegt die Würfel hinter der Maus. wegX/wegY: Weg des Maus-Würfels seit dem letzten Bild
   function schweif(wegX, wegY) {
     var jetzt = performance.now();
@@ -437,7 +414,6 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
     p.y += (maus.y - p.y) * FOLGEN_PUNKT;
     punkt.style.transform = 'translate(' + p.x + 'px, ' + p.y + 'px) translate(-50%, -50%)';
     schweif(p.x - altX, p.y - altY);
-    if (strahl) lichtstrahl();
     requestAnimationFrame(bild);
   }
   requestAnimationFrame(bild);

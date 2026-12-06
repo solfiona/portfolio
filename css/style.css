@@ -381,27 +381,6 @@ html[lang="en"] body [lang="de"] { display: none; }
   animation: silber 2.4s ease-in-out infinite alternate;
 }
 @keyframes silber { to { background-position: 100% 50%; } }
-/* Lichtstrahl: schiesst aus dem Würfel ins All, sobald eine silberne Seite
-   auftaucht (js/main.js). "difference": auf Weiss wird er dunkel und bleibt sichtbar. */
-.cursor-strahl {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 98;
-  pointer-events: none;
-  mix-blend-mode: difference;
-}
-.cursor-strahl span {
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 340px;                 /* Länge des Strahls */
-  height: 2px;
-  background: linear-gradient(90deg, #fff, rgb(255 255 255 / .45) 35%, rgb(255 255 255 / .12) 70%, transparent);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);   /* wird in der Ferne immer dünner */
-  transform-origin: 0 50%;
-  opacity: 0;
-}
 /* Titel-Pille über dem Bereich mit weissem Hintergrund: schwarz, 30 % */
 .cursor-titel.auf-hell { background: rgb(0 0 0 / .3); }
 @media (prefers-reduced-motion: reduce) {
@@ -594,7 +573,7 @@ html[lang="en"] body [lang="de"] { display: none; }
 .process-title {
   align-self: stretch;
   margin: 0;
-  padding: calc(0 * var(--u)) 0 0 var(--rand);
+  padding: calc(60 * var(--u)) 0 0 var(--rand);   /* Abstand zum schwarzen Bereich */
   font-weight: 400;
   font-size: max(calc(45 * var(--u)), 22px);
   line-height: 1.25;
@@ -639,4 +618,30 @@ html[lang="en"] body [lang="de"] { display: none; }
   .process-title { padding-left: var(--rand); }
   /* Einzelne Bilder: kleine werden kaum kleiner, grosse so breit wie am Computer */
   .stack > .tile { width: min(85.5vw, 40vw + .55 * var(--w) * var(--u)); }
+}
+
+
+/* ==========================================================
+   ÜBER-SEITE: Foto-Collage
+   Fünf freigestellte Fotos, frei übereinander gelegt wie in Figma.
+   Alle Werte (--x, --y, --w) sind Figma-px und werden mit --u skaliert.
+   ========================================================== */
+.about-collage {
+  position: relative;
+  height: calc(1280 * var(--u));
+  margin-top: calc(-130 * var(--u));   /* Collage beginnt in Figma knapp unter dem Text */
+  pointer-events: none;
+}
+.about-collage__bild {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: auto;
+  max-width: none;
+  transform: rotate(var(--r));
+  user-select: none;
+}
+@media (max-width: 700px) {
+  .about-collage { margin-top: 24px; height: calc(1280 * var(--u)); }
 }
