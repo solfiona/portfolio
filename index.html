@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Gewählte Sprache sofort setzen, damit nichts kurz auf Deutsch aufblitzt -->
-  <script>try { if (localStorage.getItem("sprache") === "en") document.documentElement.lang = "en"; } catch (e) {}</script>
-  <title>Projekte – Fiona Soland</title>
+  <!-- Gewählte Sprache sofort setzen, damit nichts kurz auf Englisch aufblitzt -->
+  <script>try { if (sessionStorage.getItem("sprache") === "de") document.documentElement.lang = "de"; } catch (e) {}</script>
+  <title>Projects – Fiona Soland</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400&display=swap" rel="stylesheet">
   <!-- Rigid Square über Adobe Fonts (lizenziert über das Creative-Cloud-Abo) -->
   <link rel="stylesheet" href="https://use.typekit.net/ufw8whw.css">
-  <link rel="stylesheet" href="css/style.css?v=119">
+  <link rel="stylesheet" href="css/style.css?v=121">
 </head>
 <body data-cursor="projects">   <!-- Wort im Maus-Anzeiger, wenn man über nichts fährt -->
   <!-- Kopfzeile (auf allen Seiten gleich) -->
   <header class="site-header">
     <a href="index.html"><span lang="de">projekte</span><span lang="en">projects</span></a>
     <!-- Sprachwahl: Texte stehen doppelt im HTML (lang="de" / lang="en"), gesteuert in js/main.js -->
-    <div class="sprachwahl" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="en" aria-pressed="false">en</button><span aria-hidden="true">/</span><button type="button" data-sprache="de" aria-pressed="true">de</button></div>
+    <div class="sprachwahl" role="group" aria-label="Sprache / Language"><button type="button" data-sprache="en" aria-pressed="true">en</button><span aria-hidden="true">/</span><button type="button" data-sprache="de" aria-pressed="false">de</button></div>
     <a href="about.html"><span lang="de">über</span><span lang="en">about</span></a>
   </header>
 
@@ -86,6 +86,6 @@
     </ul>
   </main>
 
-  <script src="js/main.js?v=119"></script>
+  <script src="js/main.js?v=121"></script>
 </body>
 </html>

@@ -42,8 +42,9 @@ function seiteWechseln(href) {
 /* ==========================================================
    Sprachwahl en / de
    Klick auf "en" oder "de" setzt <html lang="…">. Das CSS zeigt dann
-   nur die Texte mit dieser Sprache. Die Wahl wird gespeichert
-   (localStorage) und gilt so auch auf den anderen Seiten.
+   nur die Texte mit dieser Sprache. Die Wahl gilt auch
+   auf den anderen Seiten, bis der Tab geschlossen wird (sessionStorage).
+   Wer den Link neu öffnet, sieht zuerst Englisch.
    ========================================================== */
 function istEnglisch() {
   return document.documentElement.lang === 'en';
@@ -64,7 +65,7 @@ function istEnglisch() {
   knoepfe.forEach(function (k) {
     k.addEventListener('click', function () {
       sprache(k.dataset.sprache);
-      try { localStorage.setItem('sprache', k.dataset.sprache); } catch (e) {}
+      try { sessionStorage.setItem('sprache', k.dataset.sprache); } catch (e) {}
     });
   });
 })();
@@ -252,176 +253,6 @@ document.querySelectorAll('.wuerfel').forEach(function (wuerfel) {
     }
   });
   document.documentElement.addEventListener('mouseleave', function () { setzen(null); });
-})();
-
-
-/* ==========================================================
-   Würfel 1 dreht so schnell, dass alles verschwimmt
-   Darüber liegt ein Bild des Würfels mit echter Bewegungsunschärfe (WebGL).
-   Maus auf dem Würfel: Er bremst, bis die Bilder scharf sind, und lässt sich
-   normal drehen und anklicken. Auf dem Handy (keine Maus) dreht er normal.
-   ========================================================== */
-(function () {
-  var VERWISCHT = 210;        // Stärke der Unschärfe in Grad (0 = scharf)
-  var TEMPO = 250;            // wie schnell die Farbstreifen wandern, Grad pro Sekunde
-  var BREMSEN_MS = 600;       // so lange braucht er, bis er scharf ist
-  var ANLAUF_MS = 900;        // so lange braucht er, bis er wieder voll dreht
-
-  var szene = document.querySelector('.wuerfel-szene');
-  if (!szene || !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var wuerfel = szene.querySelector('.wuerfel');
-  var drehung = szene.querySelector('.wuerfel__drehung');
-  var flaeche = document.createElement('canvas');
-  var gl = flaeche.getContext('webgl2');
-  if (!gl) return;
-  flaeche.className = 'wuerfel-tempo';
-  flaeche.setAttribute('aria-hidden', 'true');
-
-  // Für jeden Bildpunkt: viele Momente der Drehung anschauen und den Durchschnitt zeigen
-  var VERTEX = '#version 300 es\nin vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }';
-  var FRAGMENT = `#version 300 es
-    precision highp float;
-    uniform float breite, pixel, kante, ferne, winkel, unschaerfe;
-    uniform int proben;
-    uniform mat3 lage;
-    uniform vec3 achseU[6], achseV[6];
-    uniform sampler2D bilder;
-    out vec4 farbe;
-    void main() {
-      vec2 xy = vec2(gl_FragCoord.x, pixel - gl_FragCoord.y) / pixel * breite - breite * .5;
-      float korn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
-      vec3 summe = vec3(0.);
-      float treffer = 0.;
-      for (int i = 0; i < proben; i++) {
-        float w = winkel - unschaerfe * (float(i) + korn) / float(proben);
-        float c = cos(w), s = sin(w);
-        mat3 zurueck = transpose(mat3(c, 0., -s,  0., 1., 0.,  s, 0., c) * lage);
-        vec3 o = zurueck * vec3(0., 0., ferne);
-        vec3 d = zurueck * vec3(xy, -ferne) + 1e-5;
-        vec3 t1 = (-sign(d) * kante * .5 - o) / d, t2 = (sign(d) * kante * .5 - o) / d;
-        float rein = max(t1.x, max(t1.y, t1.z)), raus = min(t2.x, min(t2.y, t2.z));
-        if (rein > raus) continue;
-        vec3 p = o + rein * d;
-        int n = rein == t1.x ? 0 : rein == t1.y ? 2 : 4;
-        if (d[n / 2] > 0.) n++;
-        vec2 uv = clamp(vec2(dot(p, achseU[n]), dot(p, achseV[n])) / (kante * 1.02) + .5, .002, .998);
-        vec3 f = textureLod(bilder, (uv + vec2(n % 3, n / 3)) / vec2(3., 2.), 0.).rgb;
-        summe += f * f;
-        treffer += 1.;
-      }
-      farbe = vec4(sqrt(summe / float(proben)), sqrt(treffer / float(proben)));
-    }`;
-  var programm = gl.createProgram();
-  [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]].forEach(function (teil) {
-    var shader = gl.createShader(teil[0]);
-    gl.shaderSource(shader, teil[1]);
-    gl.compileShader(shader);
-    gl.attachShader(programm, shader);
-  });
-  gl.linkProgram(programm);
-  if (!gl.getProgramParameter(programm, gl.LINK_STATUS)) return;
-  gl.useProgram(programm);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  var ecke = gl.getAttribLocation(programm, 'a');
-  gl.enableVertexAttribArray(ecke);
-  gl.vertexAttribPointer(ecke, 2, gl.FLOAT, false, 0, 0);
-  function ort(name) { return gl.getUniformLocation(programm, name); }
-
-  // Alle sechs Seiten in ein gemeinsames Bild, Reihenfolge: +x, -x, +y, -y, +z, -z
-  var KACHEL = 700;
-  var sammlung = document.createElement('canvas');
-  sammlung.width = 3 * KACHEL;
-  sammlung.height = 2 * KACHEL;
-  var stift = sammlung.getContext('2d');
-  var medien = [];
-  wuerfel.querySelectorAll('.wuerfel__seite').forEach(function (seite) {
-    var m = new DOMMatrix(getComputedStyle(seite).transform);
-    var richtung = [m.m41, m.m42, m.m43];
-    var achse = richtung.map(Math.abs).indexOf(Math.max.apply(null, richtung.map(Math.abs)));
-    var n = achse * 2 + (richtung[achse] < 0 ? 1 : 0);
-    medien[n] = seite.querySelector('img, video');
-    gl.uniform3f(ort('achseU[' + n + ']'), m.m11, m.m12, m.m13);
-    gl.uniform3f(ort('achseV[' + n + ']'), m.m21, m.m22, m.m23);
-  });
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  function bilderLaden() {
-    medien.forEach(function (bild, n) {
-      var b = bild.videoWidth || bild.naturalWidth, h = bild.videoHeight || bild.naturalHeight;
-      if (!b) return;
-      var q = Math.min(b, h);       // quadratischer Ausschnitt aus der Mitte
-      stift.drawImage(bild, (b - q) / 2, (h - q) / 2, q, q, n % 3 * KACHEL, (n / 3 | 0) * KACHEL, KACHEL, KACHEL);
-    });
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sammlung);
-  }
-
-  var GRAD = Math.PI / 180;
-  var winkel = 0, unschaerfe = 0;
-  var scharf = true;                // Zustand: scharf (oder am Bremsen) / schnell
-  var seit = 0, startWinkel = 0, startUnschaerfe = 0, zielWinkel = 0;
-  var letztes = 0;
-
-  function zeichnen() {
-    var kante = wuerfel.offsetWidth;
-    var breite = flaeche.offsetWidth;
-    var fein = unschaerfe < 40;     // fast scharf: mehr Bildpunkte, weniger Momente
-    var pixel = Math.round(breite * (fein ? Math.min(2, window.devicePixelRatio) : 1));
-    if (flaeche.width !== pixel) flaeche.width = flaeche.height = pixel;
-    gl.viewport(0, 0, pixel, pixel);
-    var m = automatisch(wuerfel).multiply(new DOMMatrix(getComputedStyle(drehung).transform));
-    gl.uniformMatrix3fv(ort('lage'), false, [m.m11, m.m12, m.m13, m.m21, m.m22, m.m23, m.m31, m.m32, m.m33]);
-    gl.uniform1f(ort('breite'), breite);
-    gl.uniform1f(ort('pixel'), pixel);
-    gl.uniform1f(ort('kante'), kante);
-    gl.uniform1f(ort('ferne'), parseFloat(getComputedStyle(szene).perspective));
-    gl.uniform1f(ort('winkel'), winkel * GRAD);
-    gl.uniform1f(ort('unschaerfe'), unschaerfe * GRAD);
-    gl.uniform1i(ort('proben'), fein ? 10 : 64);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-
-  function bild(jetzt) {
-    requestAnimationFrame(bild);
-    var dt = Math.min(50, jetzt - letztes) / 1000;
-    letztes = jetzt;
-    var sollScharf = szene.classList.contains('ist-aktiv') || wuerfel.matches(
-      '.wuerfel--ziehen, .wuerfel--angehalten, :focus-visible');
-    if (sollScharf !== scharf) {
-      scharf = sollScharf;
-      seit = jetzt;
-      startWinkel = winkel;
-      startUnschaerfe = unschaerfe;
-      // hält genau dort, wo der echte Würfel gerade steht
-      zielWinkel = winkel ? Math.ceil((winkel + 40) / 360) * 360 : 0;
-      bilderLaden();
-    }
-    var t = Math.min(1, (jetzt - seit) / (scharf ? BREMSEN_MS : ANLAUF_MS));
-    if (scharf) {
-      var rest = Math.pow(1 - t, 3);
-      winkel = zielWinkel - (zielWinkel - startWinkel) * rest;
-      unschaerfe = startUnschaerfe * rest;
-      if (t === 1) winkel = 0;
-    } else {
-      winkel = (winkel + TEMPO * t * dt) % 360;
-      unschaerfe = startUnschaerfe + (VERWISCHT - startUnschaerfe) * t * t;
-    }
-    var schnell = !(scharf && t === 1);
-    if (schnell) zeichnen();
-    szene.classList.toggle('ist-schnell', schnell);
-  }
-
-  Promise.all(medien.map(function (m) {
-    return m.decode ? m.decode() : m.readyState >= 2 || new Promise(function (ok) {
-      m.addEventListener('loadeddata', ok, { once: true });
-      setTimeout(ok, 3000);
-    });
-  })).then(function () {
-    bilderLaden();                  // klappt das nicht, dreht der Würfel einfach normal
-    szene.appendChild(flaeche);
-    requestAnimationFrame(bild);
-  }).catch(function () {});
 })();
 
 
