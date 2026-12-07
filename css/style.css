@@ -506,6 +506,12 @@ html[lang="en"] body [lang="de"] { display: none; }
   line-height: 1.2;
 }
 
+/* Über-Seite: Titel und Text direkt nebeneinander (20 px), ohne feste erste Spalte */
+.intro__meta--about { grid-template-columns: max-content auto; }
+@media (min-width: 701px) {
+  .intro__meta--about { white-space: nowrap; }   /* in Figma eine Zeile, auch etwas breiter als der Text */
+}
+
 /* Bilder-Spalte: alles mittig untereinander, 120 px Abstand (Figma: Auto Layout) */
 .stack {
   display: flex;
@@ -629,7 +635,7 @@ html[lang="en"] body [lang="de"] { display: none; }
 .about-collage {
   position: relative;
   height: calc(1280 * var(--u));
-  margin-top: calc(-130 * var(--u));   /* Collage beginnt in Figma knapp unter dem Text */
+  margin-top: calc(-220 * var(--u));   /* Collage beginnt in Figma knapp unter Skills / Sprachen */
   pointer-events: none;
 }
 .about-collage__bild {
